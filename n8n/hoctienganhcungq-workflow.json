@@ -1,11 +1,11 @@
 {
-  "name": "Học Tiếng Anh Cùng Q — Quiz Grading & Gemini Image Automation",
+  "name": "Học Tiếng Anh Cùng Q — Quiz Grading & Gemini Cloud Image AI",
   "nodes": [
     {
       "parameters": {
-        "content": "## Luồng 1: Nhận kết quả thi từ Web App & Phân tầng điểm (SWITCH)\n1. Bật **Active** workflow.\n2. Copy **Production URL** từ node `1. Webhook Nhận kết quả thi`:\n   `https://netviet-hr-n8n.onrender.com/webhook/hoctienganhcungq-quiz`\n3. Dán URL đó vào tab **Excel & n8n** trên Web App (`http://localhost:5173`).",
-        "height": 210,
-        "width": 440,
+        "content": "## Luồng 1: Nhận kết quả thi từ Vercel Web App & Phân tầng điểm (SWITCH)\n- **Production Webhook URL:** `https://netviet-hr-n8n.onrender.com/webhook/hoctienganhcungq-quiz`\n- Nhận điểm & câu sai từ https://hoctienganhcungq.vercel.app và phân 3 nhánh (`>=80%` / `50-79%` / `<50%`).",
+        "height": 180,
+        "width": 520,
         "color": 4
       },
       "id": "sticky-flow-1",
@@ -27,7 +27,7 @@
       "name": "1. Webhook Nhận kết quả thi",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [180, 340],
+      "position": [180, 320],
       "webhookId": "hoctienganhcungq-quiz"
     },
     {
@@ -38,7 +38,7 @@
       "name": "2. Chuẩn hóa & Tính phân tầng điểm",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [440, 340]
+      "position": [440, 320]
     },
     {
       "parameters": {
@@ -118,7 +118,7 @@
       "name": "3. SWITCH Phân tầng điểm thi",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
-      "position": [700, 340]
+      "position": [700, 320]
     },
     {
       "parameters": {
@@ -139,7 +139,7 @@
       "name": "[A] Nhánh Xuất sắc (>=80%)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [980, 180]
+      "position": [980, 160]
     },
     {
       "parameters": {
@@ -160,7 +160,7 @@
       "name": "[B] Nhánh Khá (50-79%)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [980, 340]
+      "position": [980, 320]
     },
     {
       "parameters": {
@@ -181,7 +181,7 @@
       "name": "[C] Nhánh Cần ôn gấp (<50%)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [980, 500]
+      "position": [980, 480]
     },
     {
       "parameters": {
@@ -193,50 +193,49 @@
       "name": "4. Phản hồi Web App",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1260, 340]
+      "position": [1260, 320]
     },
     {
       "parameters": {
-        "content": "## Luồng 2: Tự động tạo ảnh minh họa bằng Cloned Chrome Gemini\n- Nếu n8n chạy **local**: giữ nguyên `http://localhost:3456`.\n- Nếu n8n chạy trên **Render** (`netviet-hr-n8n.onrender.com`): thay `http://localhost:3456` bằng URL tunnel (Cloudflare Tunnel / ngrok) trỏ về cổng `3456` trên máy Windows của bạn.",
-        "height": 200,
-        "width": 480,
+        "content": "## Luồng 2: Tạo ảnh minh họa 100% Cloud bằng Gemini API (Không cần localhost)\n1. Lấy danh sách từ vựng trực tiếp từ **Vercel**: `https://hoctienganhcungq.vercel.app/vocab.json`.\n2. Tạo prompt vẽ ảnh **theo đúng câu ví dụ** (`example`).\n3. Mở node **5. Gọi Gemini API vẽ ảnh** → dán **Gemini API Key** của bạn vào URL (hoặc đặt biến môi trường `GEMINI_API_KEY` trên Render).\n4. Node **6. Giải mã ảnh PNG** xuất ra file ảnh `.png` để xem trực tiếp trên n8n hoặc đẩy lên GitHub/Google Drive.",
+        "height": 230,
+        "width": 620,
         "color": 5
       },
       "id": "sticky-flow-2",
       "name": "Ghi chú Luồng 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [140, 660]
+      "position": [140, 620]
     },
     {
       "parameters": {},
       "id": "manual-trigger-gemini",
-      "name": "1. Chạy tạo ảnh Gemini",
+      "name": "1. Chạy tạo ảnh Gemini (Cloud)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [180, 920]
+      "position": [180, 900]
     },
     {
       "parameters": {
-        "url": "http://localhost:3456/api/missing?unit=UNIT%201&limit=5",
+        "url": "https://hoctienganhcungq.vercel.app/vocab.json",
         "options": {}
       },
-      "id": "http-get-missing",
-      "name": "2. Lấy từ chưa có ảnh",
+      "id": "http-get-vocab",
+      "name": "2. Lấy từ vựng từ Vercel",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [420, 920]
+      "position": [420, 900]
     },
     {
       "parameters": {
-        "fieldToSplitOut": "items",
-        "options": {}
+        "jsCode": "// Chọn Unit và số lượng từ muốn vẽ ảnh mỗi lần chạy\nconst TARGET_UNIT = 'UNIT 1';\nconst LIMIT = 3;\n\nconst raw = $input.all().map((i) => i.json);\nconst list = Array.isArray(raw[0]) ? raw[0] : raw;\n\nconst selected = list\n  .filter((item) => !TARGET_UNIT || item.unit === TARGET_UNIT)\n  .slice(0, LIMIT);\n\nreturn selected.map((item) => {\n  const kwList = Array.isArray(item.keywords) ? item.keywords.join(', ') : item.word;\n  const prompt = `Create a clean, vibrant 16:9 flat editorial illustration (strictly NO text, NO letters, NO watermarks). Illustrate the exact real-world scene described in this example sentence: \"${item.example}\". Visually highlight key elements related to: ${kwList}.`;\n  return {\n    json: {\n      id: item.id,\n      unit: item.unit,\n      word: item.word,\n      meaning: item.meaning,\n      example: item.example,\n      prompt\n    }\n  };\n});"
       },
-      "id": "split-out-items",
-      "name": "3. Tách từng từ vựng",
-      "type": "n8n-nodes-base.splitOut",
-      "typeVersion": 1,
-      "position": [660, 920]
+      "id": "code-prepare-prompts",
+      "name": "3. Lọc Unit & Tạo Prompt câu ví dụ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 900]
     },
     {
       "parameters": {
@@ -247,35 +246,45 @@
       "name": "4. Lặp từng từ (1 ảnh/lần)",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
-      "position": [900, 920]
+      "position": [940, 900]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:3456/api/generate-image",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=THAY_GEMINI_API_KEY_CUA_BAN",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { id: $json.id, word: $json.word, meaning: $json.meaning, example: $json.example, exampleVi: $json.exampleVi, keywords: $json.keywords } }}",
+        "jsonBody": "={{ { contents: [{ parts: [{ text: $json.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } } }}",
         "options": {
-          "timeout": 120000
+          "timeout": 90000
         }
       },
-      "id": "http-generate-gemini",
-      "name": "5. Gọi Cloned Chrome Gemini tạo ảnh",
+      "id": "http-gemini-cloud-image",
+      "name": "5. Gọi Gemini API vẽ ảnh",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1160, 920]
+      "position": [1200, 900]
     },
     {
       "parameters": {
-        "amount": 3,
+        "jsCode": "const resp = $input.first().json;\nconst currentWord = $('4. Lặp từng từ (1 ảnh/lần)').first().json;\nconst parts = resp?.candidates?.[0]?.content?.parts || [];\nconst imgPart = parts.find((p) => p.inlineData && p.inlineData.data);\n\nif (!imgPart) {\n  return [{\n    json: {\n      ok: false,\n      id: currentWord.id,\n      word: currentWord.word,\n      error: 'Gemini không trả về ảnh (hãy kiểm tra API Key hoặc hạn mức)',\n      rawText: parts.map((p) => p.text).filter(Boolean).join(' ')\n    }\n  }];\n}\n\nconst mimeType = imgPart.inlineData.mimeType || 'image/png';\nconst base64 = imgPart.inlineData.data;\nconst fileName = `${currentWord.id}.png`;\n\nreturn [{\n  json: {\n    ok: true,\n    id: currentWord.id,\n    word: currentWord.word,\n    meaning: currentWord.meaning,\n    example: currentWord.example,\n    fileName,\n    publicUrl: `https://hoctienganhcungq.vercel.app/images/${fileName}`\n  },\n  binary: {\n    data: {\n      data: base64,\n      mimeType,\n      fileName\n    }\n  }\n}];"
+      },
+      "id": "code-decode-png",
+      "name": "6. Giải mã ảnh PNG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1460, 900]
+    },
+    {
+      "parameters": {
+        "amount": 2,
         "unit": "seconds"
       },
       "id": "wait-between-images",
-      "name": "6. Nghỉ 3 giây",
+      "name": "7. Nghỉ 2 giây",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
-      "position": [1400, 920]
+      "position": [1700, 900]
     }
   ],
   "connections": {
@@ -359,29 +368,29 @@
         ]
       ]
     },
-    "1. Chạy tạo ảnh Gemini": {
+    "1. Chạy tạo ảnh Gemini (Cloud)": {
       "main": [
         [
           {
-            "node": "2. Lấy từ chưa có ảnh",
+            "node": "2. Lấy từ vựng từ Vercel",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "2. Lấy từ chưa có ảnh": {
+    "2. Lấy từ vựng từ Vercel": {
       "main": [
         [
           {
-            "node": "3. Tách từng từ vựng",
+            "node": "3. Lọc Unit & Tạo Prompt câu ví dụ",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "3. Tách từng từ vựng": {
+    "3. Lọc Unit & Tạo Prompt câu ví dụ": {
       "main": [
         [
           {
@@ -397,25 +406,36 @@
         [],
         [
           {
-            "node": "5. Gọi Cloned Chrome Gemini tạo ảnh",
+            "node": "5. Gọi Gemini API vẽ ảnh",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "5. Gọi Cloned Chrome Gemini tạo ảnh": {
+    "5. Gọi Gemini API vẽ ảnh": {
       "main": [
         [
           {
-            "node": "6. Nghỉ 3 giây",
+            "node": "6. Giải mã ảnh PNG",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "6. Nghỉ 3 giây": {
+    "6. Giải mã ảnh PNG": {
+      "main": [
+        [
+          {
+            "node": "7. Nghỉ 2 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Nghỉ 2 giây": {
       "main": [
         [
           {
@@ -431,7 +451,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "1.0.1",
+  "versionId": "2.0.0",
   "meta": {
     "templateCredsSetupCompleted": true
   },
