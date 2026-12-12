@@ -1,0 +1,5 @@
+node_modules
+dist
+.chrome-gemini-profile
+.DS_Store
+*.log

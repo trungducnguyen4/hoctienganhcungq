@@ -1,0 +1,443 @@
+{
+  "name": "Học Tiếng Anh Cùng Q — Quiz Grading & Gemini Image Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Luồng 1: Nhận kết quả thi từ Web App & Phân tầng điểm (SWITCH)\n1. Bật **Active** workflow.\n2. Copy **Production URL** từ node `1. Webhook Nhận kết quả thi`:\n   `https://netviet-hr-n8n.onrender.com/webhook/hoctienganhcungq-quiz`\n3. Dán URL đó vào tab **Excel & n8n** trên Web App (`http://localhost:5173`).",
+        "height": 210,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-flow-1",
+      "name": "Ghi chú Luồng 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 40]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hoctienganhcungq-quiz",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "webhook-quiz-result",
+      "name": "1. Webhook Nhận kết quả thi",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 340],
+      "webhookId": "hoctienganhcungq-quiz"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst wrongWords = Array.isArray(body.wrongWords) ? body.wrongWords : [];\nconst scorePercent = Number(body.scorePercent ?? 0);\n\nlet tier = 'needs_review';\nlet tierLabel = 'Cần ôn tập lại gấp (<50%)';\nif (scorePercent >= 80) {\n  tier = 'excellent';\n  tierLabel = 'Xuất sắc (>=80%)';\n} else if (scorePercent >= 50) {\n  tier = 'good';\n  tierLabel = 'Khá / Trung bình (50–79%)';\n}\n\nconst wrongSummary = wrongWords.length\n  ? wrongWords.map((w, i) => `${i + 1}. ${w.word} (${w.meaning}) — Chọn: ${w.userAnswer}`).join('\\n')\n  : 'Không có câu sai! Xuất sắc!';\n\nconst summaryText = [\n  `📘 KẾT QUẢ THI TIẾNG ANH CÙNG Q`,\n  `👤 Học viên: ${body.studentName || 'Học viên'}`,\n  `📂 Phạm vi: ${body.unit || 'ALL'} (${body.mode || 'mixed'})`,\n  `🏆 Điểm số: ${body.correctAnswers ?? 0}/${body.totalQuestions ?? 0} (${scorePercent}%) — ${tierLabel}`,\n  `⏰ Thời gian: ${body.submittedAt || new Date().toISOString()}`,\n  `\\n❌ Danh sách từ cần ôn:\\n${wrongSummary}`\n].join('\\n');\n\nreturn [{\n  json: {\n    ok: true,\n    studentName: body.studentName || 'Học viên',\n    unit: body.unit || 'ALL',\n    mode: body.mode || 'mixed',\n    correctAnswers: body.correctAnswers ?? 0,\n    totalQuestions: body.totalQuestions ?? 0,\n    scorePercent,\n    tier,\n    tierLabel,\n    wrongCount: wrongWords.length,\n    wrongWords,\n    summaryText,\n    submittedAt: body.submittedAt || new Date().toISOString()\n  }\n}];"
+      },
+      "id": "code-format-report",
+      "name": "2. Chuẩn hóa & Tính phân tầng điểm",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.scorePercent }}",
+                    "rightValue": 80,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Xuất sắc (>=80%)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.scorePercent }}",
+                    "rightValue": 50,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Khá (50-79%)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.scorePercent }}",
+                    "rightValue": 50,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cần ôn gấp (<50%)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch-score-tier",
+      "name": "3. SWITCH Phân tầng điểm thi",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [700, 340]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-a",
+              "name": "feedbackMessage",
+              "value": "={{ 'Xuất sắc! ' + $json.studentName + ' đạt ' + $json.scorePercent + '% (' + $json.unit + '). Sẵn sàng chuyển sang Unit tiếp theo!' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-excellent",
+      "name": "[A] Nhánh Xuất sắc (>=80%)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-b",
+              "name": "feedbackMessage",
+              "value": "={{ 'Khá tốt! ' + $json.studentName + ' đạt ' + $json.scorePercent + '%. Cần ôn thêm ' + $json.wrongCount + ' từ sai.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-good",
+      "name": "[B] Nhánh Khá (50-79%)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 340]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-c",
+              "name": "feedbackMessage",
+              "value": "={{ 'Cần ôn gấp! ' + $json.studentName + ' đạt ' + $json.scorePercent + '%. Hãy luyện lại ' + $json.wrongCount + ' từ sai trước khi thi lại.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-review",
+      "name": "[C] Nhánh Cần ôn gấp (<50%)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 500]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, tier: $json.tier, tierLabel: $json.tierLabel, message: $json.feedbackMessage, scorePercent: $json.scorePercent, wrongCount: $json.wrongCount } }}",
+        "options": {}
+      },
+      "id": "respond-quiz-webhook",
+      "name": "4. Phản hồi Web App",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1260, 340]
+    },
+    {
+      "parameters": {
+        "content": "## Luồng 2: Tự động tạo ảnh minh họa bằng Cloned Chrome Gemini\n- Nếu n8n chạy **local**: giữ nguyên `http://localhost:3456`.\n- Nếu n8n chạy trên **Render** (`netviet-hr-n8n.onrender.com`): thay `http://localhost:3456` bằng URL tunnel (Cloudflare Tunnel / ngrok) trỏ về cổng `3456` trên máy Windows của bạn.",
+        "height": 200,
+        "width": 480,
+        "color": 5
+      },
+      "id": "sticky-flow-2",
+      "name": "Ghi chú Luồng 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 660]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger-gemini",
+      "name": "1. Chạy tạo ảnh Gemini",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 920]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3456/api/missing?unit=UNIT%201&limit=5",
+        "options": {}
+      },
+      "id": "http-get-missing",
+      "name": "2. Lấy từ chưa có ảnh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 920]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "id": "split-out-items",
+      "name": "3. Tách từng từ vựng",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [660, 920]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "loop-words",
+      "name": "4. Lặp từng từ (1 ảnh/lần)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [900, 920]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3456/api/generate-image",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { id: $json.id, word: $json.word, meaning: $json.meaning, example: $json.example, exampleVi: $json.exampleVi, keywords: $json.keywords } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-generate-gemini",
+      "name": "5. Gọi Cloned Chrome Gemini tạo ảnh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 920]
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "seconds"
+      },
+      "id": "wait-between-images",
+      "name": "6. Nghỉ 3 giây",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1400, 920]
+    }
+  ],
+  "connections": {
+    "1. Webhook Nhận kết quả thi": {
+      "main": [
+        [
+          {
+            "node": "2. Chuẩn hóa & Tính phân tầng điểm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Chuẩn hóa & Tính phân tầng điểm": {
+      "main": [
+        [
+          {
+            "node": "3. SWITCH Phân tầng điểm thi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. SWITCH Phân tầng điểm thi": {
+      "main": [
+        [
+          {
+            "node": "[A] Nhánh Xuất sắc (>=80%)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[B] Nhánh Khá (50-79%)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[C] Nhánh Cần ôn gấp (<50%)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[A] Nhánh Xuất sắc (>=80%)": {
+      "main": [
+        [
+          {
+            "node": "4. Phản hồi Web App",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[B] Nhánh Khá (50-79%)": {
+      "main": [
+        [
+          {
+            "node": "4. Phản hồi Web App",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[C] Nhánh Cần ôn gấp (<50%)": {
+      "main": [
+        [
+          {
+            "node": "4. Phản hồi Web App",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Chạy tạo ảnh Gemini": {
+      "main": [
+        [
+          {
+            "node": "2. Lấy từ chưa có ảnh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Lấy từ chưa có ảnh": {
+      "main": [
+        [
+          {
+            "node": "3. Tách từng từ vựng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Tách từng từ vựng": {
+      "main": [
+        [
+          {
+            "node": "4. Lặp từng từ (1 ảnh/lần)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Lặp từng từ (1 ảnh/lần)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "5. Gọi Cloned Chrome Gemini tạo ảnh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Gọi Cloned Chrome Gemini tạo ảnh": {
+      "main": [
+        [
+          {
+            "node": "6. Nghỉ 3 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Nghỉ 3 giây": {
+      "main": [
+        [
+          {
+            "node": "4. Lặp từng từ (1 ảnh/lần)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.1",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "hoctienganhcungq"
+    }
+  ]
+}
