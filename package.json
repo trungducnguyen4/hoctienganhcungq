@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "gemini:login": "node scripts/gemini-browser/login.mjs",
     "gemini:generate": "node scripts/gemini-browser/generate-images.mjs",
-    "gemini:server": "node scripts/gemini-browser/bridge-server.mjs"
+    "gemini:server": "node scripts/gemini-browser/bridge-server.mjs",
+    "gemini:tunnel": "node scripts/gemini-browser/tunnel-keepalive.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
