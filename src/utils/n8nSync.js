@@ -1,5 +1,6 @@
 export const DEFAULT_N8N_WEBHOOK = 'https://netviet-hr-n8n.onrender.com/webhook/hoctienganhcungq-quiz';
 export const DEFAULT_BRIDGE_URL = 'http://localhost:3456';
+export const PUBLIC_APP_URL = 'https://hoctienganhcungq.vercel.app';
 
 export async function pushQuizResultToN8n(webhookUrl, payload) {
   const url = (webhookUrl || '').trim();
@@ -59,5 +60,16 @@ export async function checkBridgeHealth(bridgeUrl = DEFAULT_BRIDGE_URL) {
     return await res.json();
   } catch {
     return { online: false };
+  }
+}
+
+export async function fetchGenerationProgress(bridgeUrl = DEFAULT_BRIDGE_URL) {
+  const base = bridgeUrl.replace(/\/+$/, '');
+  try {
+    const res = await fetch(`${base}/api/progress`, { signal: AbortSignal.timeout(2000) });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
   }
 }

@@ -8,6 +8,7 @@ export const ROOT_DIR = path.resolve(__dirname, '..', '..');
 export const PROFILE_DIR = path.join(ROOT_DIR, '.chrome-gemini-profile');
 export const IMAGES_DIR = path.join(ROOT_DIR, 'public', 'images');
 export const MANIFEST_PATH = path.join(IMAGES_DIR, 'manifest.json');
+export const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || 'https://hoctienganhcungq.vercel.app';
 
 export function findChromeExecutable() {
   const candidates = [
@@ -56,15 +57,67 @@ export async function launchClonedChrome() {
 }
 
 /**
+ * Collects all large images across both Light DOM and open Shadow DOMs.
+ */
+async function collectLargeImages(page) {
+  return await page.evaluate(() => {
+    const results = [];
+    const visit = (root) => {
+      if (!root) return;
+      const imgs = root.querySelectorAll ? root.querySelectorAll('img') : [];
+      for (const img of imgs) {
+        if (
+          img.complete &&
+          img.naturalWidth >= 200 &&
+          img.naturalHeight >= 200 &&
+          img.src &&
+          !img.src.includes('avatar') &&
+          !img.src.includes('profile') &&
+          !img.src.includes('googleusercontent.com/a/')
+        ) {
+          results.push({
+            src: img.src,
+            width: img.naturalWidth,
+            height: img.naturalHeight
+          });
+        }
+      }
+      const all = root.querySelectorAll ? root.querySelectorAll('*') : [];
+      for (const el of all) {
+        if (el.shadowRoot) visit(el.shadowRoot);
+      }
+    };
+    visit(document);
+    return results;
+  });
+}
+
+/**
  * Generates an illustration using the logged-in Gemini web UI based on the example sentence
  * and saves it to public/images/<id>.png.
  */
-export async function generateImageInGemini(page, { id, word, meaning, example, keywords }) {
+export async function generateImageInGemini(
+  page,
+  { id, word, meaning, example, keywords },
+  onProgress = () => {}
+) {
   fs.mkdirSync(IMAGES_DIR, { recursive: true });
+  const report = (step, label, detail = '', elapsedSec = 0) => {
+    onProgress({
+      id,
+      word,
+      step,
+      totalSteps: 5,
+      label,
+      detail,
+      elapsedSec,
+      updatedAt: new Date().toISOString()
+    });
+  };
 
+  report(1, 'Mở trang Gemini', 'Đang tải https://gemini.google.com/app ...');
   await page.goto('https://gemini.google.com/app', { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-  // Wait for prompt input box (if user is not logged in, this will time out with a clear message)
   const inputSelectors = [
     'rich-textarea div[contenteditable="true"]',
     'div[role="textbox"][contenteditable="true"]',
@@ -85,54 +138,56 @@ export async function generateImageInGemini(page, { id, word, meaning, example, 
 
   if (!inputEl) {
     throw new Error(
-      'Không tìm thấy ô nhập prompt trên Gemini. Có thể bạn chưa đăng nhập Google — hãy chạy "npm run gemini:login" trước.'
+      'Không tìm thấy ô nhập prompt trên Gemini. Có thể bạn chưa đăng nhập Google trên cửa sổ Cloned Chrome.'
     );
   }
 
-  // Record existing large images before prompting
-  const beforeSrcs = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('img'))
-      .filter((img) => img.naturalWidth >= 200)
-      .map((img) => img.src)
-  );
-  const beforeSet = new Set(beforeSrcs);
+  const beforeImgs = await collectLargeImages(page);
+  const beforeSet = new Set(beforeImgs.map((i) => i.src));
 
   const kwList = Array.isArray(keywords) && keywords.length ? keywords.join(', ') : word;
   const fullPrompt = example
-    ? `Create an image (16:9 landscape, clean modern flat editorial illustration, bright vivid colors, strictly NO text, NO letters, NO words, NO watermarks in the image). Illustrate the exact real-world scene described in this example sentence: "${example}". Visually highlight the key elements related to: ${kwList}.`
-    : `Create an image (16:9 landscape, clean modern flat editorial illustration, strictly NO text or watermarks) depicting a real-world scene for "${word}" (${meaning}).`;
+    ? `Generate an image (16:9 landscape, clean modern flat editorial illustration, bright vivid colors, strictly NO text, NO letters, NO words, NO watermarks). Illustrate the exact real-world scene described in this example sentence: "${example}". Key visual elements: ${kwList}.`
+    : `Generate an image (16:9 landscape, clean modern flat editorial illustration, strictly NO text or watermarks) depicting a real-world scene for "${word}" (${meaning}).`;
 
+  report(2, 'Gửi prompt theo câu ví dụ', fullPrompt);
   await inputEl.click();
   await page.waitForTimeout(250);
   await page.keyboard.insertText(fullPrompt);
   await page.waitForTimeout(500);
-  await page.keyboard.press('Enter');
+
+  // Try clicking explicit Send button first (works in both EN & VI Gemini UI), fallback to Enter
+  const sendBtn = page
+    .locator(
+      'button[aria-label*="Send"], button[aria-label*="Gửi"], button.send-button, button[data-test-id="send-button"]'
+    )
+    .first();
+
+  if (await sendBtn.isVisible().catch(() => false)) {
+    await sendBtn.click();
+  } else {
+    await page.keyboard.press('Enter');
+  }
+
   console.log(`[Gemini] Da gui prompt cho "${word}", dang cho Gemini ve anh...`);
 
-  // Wait up to 90s for a new generated image to appear
+  // Wait up to 95s for a new generated image to appear
   let targetImg = null;
-  const deadline = Date.now() + 90000;
+  const startWait = Date.now();
+  const deadline = startWait + 95000;
 
   while (Date.now() < deadline) {
+    const elapsedSec = Math.round((Date.now() - startWait) / 1000);
+    report(
+      3,
+      'AI Gemini đang vẽ hình minh họa...',
+      `Đã chờ ${elapsedSec}s / 95s — đang theo dõi cửa sổ Cloned Chrome`,
+      elapsedSec
+    );
+
     await page.waitForTimeout(2000);
-    const candidate = await page.evaluate((existing) => {
-      const imgs = Array.from(document.querySelectorAll('img'));
-      for (let i = imgs.length - 1; i >= 0; i--) {
-        const img = imgs[i];
-        if (
-          img.complete &&
-          img.naturalWidth >= 256 &&
-          img.naturalHeight >= 256 &&
-          img.src &&
-          !existing.includes(img.src) &&
-          !img.src.includes('avatar') &&
-          !img.src.includes('profile')
-        ) {
-          return { src: img.src, width: img.naturalWidth, height: img.naturalHeight };
-        }
-      }
-      return null;
-    }, Array.from(beforeSet));
+    const currentImgs = await collectLargeImages(page);
+    const candidate = [...currentImgs].reverse().find((img) => !beforeSet.has(img.src));
 
     if (candidate) {
       targetImg = candidate;
@@ -141,12 +196,15 @@ export async function generateImageInGemini(page, { id, word, meaning, example, 
   }
 
   if (!targetImg) {
-    throw new Error(`Hết thời gian chờ Gemini tạo ảnh cho từ "${word}".`);
+    throw new Error(
+      `Hết 95s chờ Gemini vẽ ảnh cho "${word}". Hãy nhìn cửa sổ Cloned Chrome xem Gemini có báo giới hạn hoặc cần chọn công cụ Tạo hình ảnh không.`
+    );
   }
 
+  report(4, 'Đang tải & lưu hình ảnh', 'Lưu ảnh vào public/images/ và cập nhật manifest...');
   const outPath = path.join(IMAGES_DIR, `${id}.png`);
 
-  // Capture image cleanly via authenticated page fetch or element screenshot fallback
+  let imageDataUrl = null;
   let saved = false;
   try {
     const base64Data = await page.evaluate(async (src) => {
@@ -163,6 +221,7 @@ export async function generateImageInGemini(page, { id, word, meaning, example, 
     const commaIdx = base64Data.indexOf(',');
     if (commaIdx !== -1) {
       fs.writeFileSync(outPath, Buffer.from(base64Data.slice(commaIdx + 1), 'base64'));
+      imageDataUrl = base64Data;
       saved = true;
     }
   } catch {
@@ -172,17 +231,24 @@ export async function generateImageInGemini(page, { id, word, meaning, example, 
   if (!saved) {
     const imgLocator = page.locator(`img[src="${targetImg.src}"]`).last();
     await imgLocator.scrollIntoViewIfNeeded();
-    await imgLocator.screenshot({ path: outPath });
+    const buf = await imgLocator.screenshot({ path: outPath });
+    imageDataUrl = `data:image/png;base64,${buf.toString('base64')}`;
   }
 
   const manifest = loadManifest();
   manifest.images[id] = `/images/${id}.png`;
   saveManifest(manifest);
 
+  const publicUrl = `${PUBLIC_BASE_URL}/images/${id}.png`;
+  report(5, 'Hoàn tất tạo ảnh!', `Đã lưu ảnh và sẵn sàng hiển thị (${publicUrl})`);
+
   return {
     id,
     word,
     imageUrl: `/images/${id}.png`,
+    localBridgeUrl: `http://localhost:${process.env.BRIDGE_PORT || 3456}/images/${id}.png`,
+    publicUrl,
+    imageDataUrl,
     filePath: outPath
   };
 }

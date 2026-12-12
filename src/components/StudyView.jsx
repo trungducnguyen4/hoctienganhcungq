@@ -9,7 +9,8 @@ export default function StudyView({
   imageManifest,
   voiceSettings,
   onGenerateImage,
-  generatingId
+  generatingId,
+  generationProgress
 }) {
   const [selectedUnit, setSelectedUnit] = useState('ALL');
   const [query, setQuery] = useState('');
@@ -95,6 +96,7 @@ export default function StudyView({
               imageUrl={imageManifest[item.id]}
               onGenerateImage={onGenerateImage}
               generating={generatingId === item.id}
+              generationProgress={generatingId === item.id ? generationProgress : null}
               voiceSettings={voiceSettings}
             />
 

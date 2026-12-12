@@ -68,7 +68,8 @@ export default function QuizView({
   voiceSettings,
   n8nWebhookUrl,
   onGenerateImage,
-  generatingId
+  generatingId,
+  generationProgress
 }) {
   const units = useMemo(
     () => Array.from(new Set(vocabulary.map((v) => v.unit))),
@@ -538,6 +539,7 @@ export default function QuizView({
           hideWord={hideWordOnCard}
           onGenerateImage={onGenerateImage}
           generating={generatingId === item.id}
+          generationProgress={generatingId === item.id ? generationProgress : null}
           voiceSettings={voiceSettings}
         />
 

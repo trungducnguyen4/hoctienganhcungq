@@ -4,7 +4,8 @@ import { INITIAL_VOCABULARY } from './data/vocabulary';
 import {
   DEFAULT_N8N_WEBHOOK,
   DEFAULT_BRIDGE_URL,
-  triggerGeminiImageGeneration
+  triggerGeminiImageGeneration,
+  fetchGenerationProgress
 } from './utils/n8nSync';
 import QuizView from './components/QuizView';
 import StudyView from './components/StudyView';
@@ -37,6 +38,7 @@ export default function App() {
   );
   const [imageManifest, setImageManifest] = useState({});
   const [generatingId, setGeneratingId] = useState(null);
+  const [generationProgress, setGenerationProgress] = useState(null);
   const [toast, setToast] = useState(null);
 
   const [voiceSettings, setVoiceSettings] = useState({
@@ -88,22 +90,43 @@ export default function App() {
 
   const handleGenerateImage = async (item) => {
     setGeneratingId(item.id);
+    setGenerationProgress({
+      step: 1,
+      totalSteps: 5,
+      label: 'Đang kết nối Gemini Browser Bridge...',
+      detail: `Chuẩn bị tạo ảnh theo câu ví dụ cho "${item.word}"`,
+      elapsedSec: 0
+    });
+
+    const pollTimer = setInterval(async () => {
+      const prog = await fetchGenerationProgress(bridgeUrl);
+      if (prog && prog.step) {
+        setGenerationProgress(prog);
+      }
+    }, 1000);
+
     try {
       const res = await triggerGeminiImageGeneration(bridgeUrl, item);
-      if (res?.imageUrl) {
+      const displaySrc = res?.imageDataUrl || res?.localBridgeUrl || (res?.imageUrl ? `${res.imageUrl}?t=${Date.now()}` : null);
+      if (displaySrc) {
         setImageManifest((prev) => ({
           ...prev,
-          [item.id]: `${res.imageUrl}?t=${Date.now()}`
+          [item.id]: displaySrc
         }));
-        showToast(`Đã tạo ảnh Gemini cho "${item.word}"!`, 'success');
+        const pubMsg = res?.publishInfo?.pushed
+          ? ` Public URL: ${res.publicUrl}`
+          : '';
+        showToast(`Đã tạo ảnh Gemini cho "${item.word}"!${pubMsg}`, 'success');
       }
     } catch (err) {
       showToast(
-        `Chưa kết nối được Gemini Bridge (${err.message}). Hãy chạy "npm run gemini:server" sau khi đăng nhập.`,
+        `Lỗi tạo ảnh Gemini: ${err.message}`,
         'error'
       );
     } finally {
+      clearInterval(pollTimer);
       setGeneratingId(null);
+      setGenerationProgress(null);
     }
   };
 
@@ -197,6 +220,7 @@ export default function App() {
             n8nWebhookUrl={n8nWebhookUrl}
             onGenerateImage={handleGenerateImage}
             generatingId={generatingId}
+            generationProgress={generationProgress}
           />
         )}
 
@@ -207,6 +231,7 @@ export default function App() {
             voiceSettings={voiceSettings}
             onGenerateImage={handleGenerateImage}
             generatingId={generatingId}
+            generationProgress={generationProgress}
           />
         )}
 
