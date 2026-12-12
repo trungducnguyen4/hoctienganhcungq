@@ -197,7 +197,7 @@
     },
     {
       "parameters": {
-        "content": "## Luồng 2: Tạo ảnh bằng Môi trường ảo Cloned Chrome Gemini Pro (KHÔNG CẦN API KEY)\n- Kết nối trực tiếp qua **Public HTTPS Tunnel**: `https://hoctienganhcungq-bridge.loca.lt`\n- Không tốn quota API Key — dùng chính tài khoản **Gemini Pro** trên trình duyệt ảo (chế độ **Hình ảnh**).\n- Tự động lưu ảnh và đẩy lên **Public URL**: `https://hoctienganhcungq.vercel.app/images/<id>.png`.",
+        "content": "## Luồng 2: Tạo ảnh bằng Môi trường ảo Cloned Chrome Gemini Pro (KHÔNG CẦN API KEY)\n- Kết nối trực tiếp qua **Public HTTPS Tunnel**: `https://wise-tweet-aloof.ngrok-free.dev`\n- Không tốn quota API Key — dùng chính tài khoản **Gemini Pro** trên trình duyệt ảo (chế độ **Hình ảnh**).\n- Tự động lưu ảnh và đẩy lên **Public URL**: `https://hoctienganhcungq.vercel.app/images/<id>.png`.",
         "height": 200,
         "width": 620,
         "color": 5
@@ -218,12 +218,12 @@
     },
     {
       "parameters": {
-        "url": "https://hoctienganhcungq-bridge.loca.lt/api/missing?unit=UNIT%201&limit=3",
+        "url": "https://wise-tweet-aloof.ngrok-free.dev/api/missing?unit=UNIT%201&limit=3",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
-              "name": "Bypass-Tunnel-Reminder",
+              "name": "ngrok-skip-browser-warning",
               "value": "true"
             }
           ]
@@ -261,12 +261,12 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://hoctienganhcungq-bridge.loca.lt/api/generate-image",
+        "url": "https://wise-tweet-aloof.ngrok-free.dev/api/generate-image",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
-              "name": "Bypass-Tunnel-Reminder",
+              "name": "ngrok-skip-browser-warning",
               "value": "true"
             }
           ]
