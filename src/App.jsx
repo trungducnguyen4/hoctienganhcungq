@@ -6,7 +6,7 @@ import QuizView from './components/QuizView';
 import StudyView from './components/StudyView';
 import SettingsImportModal from './components/SettingsImportModal';
 
-const STORAGE_VOCAB_KEY = 'hoctienganhcungq_vocab_v2';
+const STORAGE_VOCAB_KEY = 'hoctienganhcungq_vocab_v3';
 const STORAGE_N8N_KEY = 'hoctienganhcungq_n8n_url';
 
 export default function App() {

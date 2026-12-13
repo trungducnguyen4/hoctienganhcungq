@@ -14,7 +14,7 @@
     ],
     "example": "A tailor makes one wedding dress at a time using unit production.",
     "exampleVi": "Một người thợ may làm từng chiếc váy cưới một bằng cách sản xuất đơn chiếc.",
-    "imageUrl": "/images/u1-unit-production.jpeg"
+    "imageUrl": "/images/u1-unit-production.webp"
   },
   {
     "id": "u1-batch-production",
@@ -31,7 +31,7 @@
     ],
     "example": "A bakery makes 50 chocolate cakes in one batch production.",
     "exampleVi": "Một tiệm bánh làm 50 chiếc bánh sô-cô-la trong một mẻ sản xuất theo lô.",
-    "imageUrl": "/images/u1-batch-production.jpeg"
+    "imageUrl": "/images/u1-batch-production.webp"
   },
   {
     "id": "u1-job-production",
@@ -48,7 +48,7 @@
     ],
     "example": "Building a custom house for one family is job production.",
     "exampleVi": "Xây một ngôi nhà thiết kế riêng cho một gia đình là sản xuất theo đơn đặt hàng.",
-    "imageUrl": "/images/u1-job-production.jpeg"
+    "imageUrl": "/images/u1-job-production.webp"
   },
   {
     "id": "u1-mass-production",
@@ -65,7 +65,7 @@
     ],
     "example": "Factories use mass production to make millions of iPhones.",
     "exampleVi": "Các nhà máy sử dụng sản xuất hàng loạt để làm ra hàng triệu chiếc iPhone.",
-    "imageUrl": "/images/u1-mass-production.jpeg"
+    "imageUrl": "/images/u1-mass-production.webp"
   },
   {
     "id": "u1-continuous-production",
@@ -82,7 +82,7 @@
     ],
     "example": "An oil factory runs 24/7 with continuous production.",
     "exampleVi": "Một nhà máy lọc dầu hoạt động 24/7 với quy trình sản xuất liên tục.",
-    "imageUrl": "/images/u1-continuous-production.jpeg"
+    "imageUrl": "/images/u1-continuous-production.webp"
   },
   {
     "id": "u1-operations-management",
@@ -99,7 +99,7 @@
     ],
     "example": "Good operations management keeps the factory running smoothly.",
     "exampleVi": "Quản lý vận hành tốt giúp nhà máy hoạt động trơn tru.",
-    "imageUrl": "/images/u1-operations-management.jpeg"
+    "imageUrl": "/images/u1-operations-management.webp"
   },
   {
     "id": "u1-raw-materials",
@@ -116,7 +116,7 @@
     ],
     "example": "Wood and metal are raw materials used to make a table.",
     "exampleVi": "Gỗ và kim loại là những nguyên liệu thô dùng để làm một chiếc bàn.",
-    "imageUrl": "/images/u1-raw-materials.jpeg"
+    "imageUrl": "/images/u1-raw-materials.webp"
   },
   {
     "id": "u1-inventory-management",
@@ -133,7 +133,7 @@
     ],
     "example": "Inventory management helps a shop know how many shoes are left.",
     "exampleVi": "Quản lý tồn kho giúp cửa hàng biết còn lại bao nhiêu đôi giày.",
-    "imageUrl": "/images/u1-inventory-management.jpeg"
+    "imageUrl": "/images/u1-inventory-management.webp"
   },
   {
     "id": "u1-production-scheduling",
@@ -150,7 +150,7 @@
     ],
     "example": "Production scheduling decides which toy is made on Monday.",
     "exampleVi": "Lập kế hoạch sản xuất quyết định món đồ chơi nào sẽ được làm vào thứ Hai.",
-    "imageUrl": "/images/u1-production-scheduling.jpeg"
+    "imageUrl": "/images/u1-production-scheduling.webp"
   },
   {
     "id": "u1-supply-chain",
@@ -167,7 +167,7 @@
     ],
     "example": "The supply chain brings coffee beans from the farm to your cup.",
     "exampleVi": "Chuỗi cung ứng đưa hạt cà phê từ nông trại đến tận ly của bạn.",
-    "imageUrl": "/images/u1-supply-chain.jpeg"
+    "imageUrl": "/images/u1-supply-chain.webp"
   },
   {
     "id": "u1-assembly-line",
@@ -184,7 +184,7 @@
     ],
     "example": "Workers on the assembly line put car doors on one by one.",
     "exampleVi": "Công nhân trên dây chuyền lắp ráp gắn từng cánh cửa xe ô tô một.",
-    "imageUrl": "/images/u1-assembly-line.jpeg"
+    "imageUrl": "/images/u1-assembly-line.webp"
   },
   {
     "id": "u1-lead-time",
@@ -201,7 +201,7 @@
     ],
     "example": "The lead time to deliver my pizza is 30 minutes.",
     "exampleVi": "Thời gian từ lúc đặt đến khi giao bánh pizza của tôi là 30 phút.",
-    "imageUrl": "/images/u1-lead-time.jpeg"
+    "imageUrl": "/images/u1-lead-time.webp"
   },
   {
     "id": "u1-machine-maintenance",
@@ -218,7 +218,7 @@
     ],
     "example": "Regular machine maintenance stops the factory printer from breaking.",
     "exampleVi": "Bảo trì thiết bị máy móc định kỳ giúp máy in trong nhà máy không bị hỏng.",
-    "imageUrl": "/images/u1-machine-maintenance.jpeg"
+    "imageUrl": "/images/u1-machine-maintenance.webp"
   },
   {
     "id": "u1-capacity-planning",
@@ -235,7 +235,7 @@
     ],
     "example": "Capacity planning checks if our kitchen can cook 100 meals.",
     "exampleVi": "Kế hoạch công suất kiểm tra xem bếp của chúng ta có thể nấu 100 suất ăn không.",
-    "imageUrl": "/images/u1-capacity-planning.jpeg"
+    "imageUrl": "/images/u1-capacity-planning.webp"
   },
   {
     "id": "u1-value-added",
@@ -252,7 +252,7 @@
     ],
     "example": "Adding cheese to plain bread gives it value added.",
     "exampleVi": "Thêm phô mai vào bánh mì thường tạo ra giá trị gia tăng cho nó.",
-    "imageUrl": "/images/u1-value-added.jpeg"
+    "imageUrl": "/images/u1-value-added.webp"
   },
   {
     "id": "u1-unique",
@@ -269,7 +269,7 @@
     ],
     "example": "Every snowflake has a unique shape; no two are the same.",
     "exampleVi": "Mỗi bông tuyết có một hình dáng độc đáo; không bông nào giống bông nào.",
-    "imageUrl": "/images/u1-unique.jpeg"
+    "imageUrl": "/images/u1-unique.webp"
   },
   {
     "id": "u1-conversion",
@@ -286,7 +286,7 @@
     ],
     "example": "Turning milk into cheese is a quick conversion.",
     "exampleVi": "Biến sữa thành phô mai là một sự chuyển đổi nhanh chóng.",
-    "imageUrl": "/images/u1-conversion.jpeg"
+    "imageUrl": "/images/u1-conversion.webp"
   },
   {
     "id": "u1-simultaneously",
@@ -303,7 +303,7 @@
     ],
     "example": "She can talk on the phone and type simultaneously.",
     "exampleVi": "Cô ấy có thể vừa nói chuyện điện thoại vừa gõ máy tính đồng thời.",
-    "imageUrl": "/images/u1-simultaneously.jpeg"
+    "imageUrl": "/images/u1-simultaneously.webp"
   },
   {
     "id": "u1-revolution",
@@ -320,7 +320,7 @@
     ],
     "example": "The smartphone started a huge revolution in how we talk.",
     "exampleVi": "Điện thoại thông minh đã mở ra một cuộc cách mạng lớn trong cách chúng ta giao tiếp.",
-    "imageUrl": "/images/u1-revolution.jpeg"
+    "imageUrl": "/images/u1-revolution.webp"
   },
   {
     "id": "u1-repetitive",
@@ -337,7 +337,7 @@
     ],
     "example": "Washing dishes every night feels very repetitive.",
     "exampleVi": "Rửa bát mỗi tối mang lại cảm giác rất lặp đi lặp lại.",
-    "imageUrl": "/images/u1-repetitive.jpeg"
+    "imageUrl": "/images/u1-repetitive.webp"
   },
   {
     "id": "u1-binding",
@@ -354,7 +354,7 @@
     ],
     "example": "The book's binding holds all the pages together.",
     "exampleVi": "Phần gáy đóng sách giữ tất cả các trang giấy gắn kết với nhau.",
-    "imageUrl": "/images/u1-binding.jpeg"
+    "imageUrl": "/images/u1-binding.webp"
   },
   {
     "id": "u1-specification",
@@ -371,7 +371,7 @@
     ],
     "example": "The phone's specification says it has a 6-inch screen.",
     "exampleVi": "Thông số kỹ thuật của điện thoại ghi rằng nó có màn hình 6 inch.",
-    "imageUrl": "/images/u1-specification.jpeg"
+    "imageUrl": "/images/u1-specification.webp"
   },
   {
     "id": "u1-standardized",
@@ -388,7 +388,7 @@
     ],
     "example": "All USB-C chargers are standardized to fit the same port.",
     "exampleVi": "Tất cả bộ sạc USB-C đều được chuẩn hóa để vừa với cùng một cổng cắm.",
-    "imageUrl": "/images/u1-standardized.jpeg"
+    "imageUrl": "/images/u1-standardized.webp"
   },
   {
     "id": "u1-over-the-counter-drug",
@@ -405,7 +405,7 @@
     ],
     "example": "You can buy aspirin as an over the counter drug without a doctor.",
     "exampleVi": "Bạn có thể mua aspirin như một loại thuốc không kê đơn mà không cần bác sĩ.",
-    "imageUrl": "/images/u1-over-the-counter-drug.jpeg"
+    "imageUrl": "/images/u1-over-the-counter-drug.webp"
   },
   {
     "id": "u1-identical",
@@ -422,7 +422,7 @@
     ],
     "example": "The twin brothers wear identical shirts so they look the same.",
     "exampleVi": "Hai anh em sinh đôi mặc áo giống hệt nhau nên trông họ y như nhau.",
-    "imageUrl": "/images/u1-identical.jpeg"
+    "imageUrl": "/images/u1-identical.webp"
   },
   {
     "id": "u1-manufacture",
@@ -439,7 +439,7 @@
     ],
     "example": "Big factories manufacture cars and bikes every day.",
     "exampleVi": "Các nhà máy lớn chế tạo ô tô và xe đạp mỗi ngày.",
-    "imageUrl": "/images/u1-manufacture.jpeg"
+    "imageUrl": "/images/u1-manufacture.webp"
   },
   {
     "id": "u1-process-materials",
@@ -456,7 +456,7 @@
     ],
     "example": "Workers process materials like cotton to make soft T-shirts.",
     "exampleVi": "Công nhân xử lý các vật liệu như bông để làm ra những chiếc áo thun mềm mại.",
-    "imageUrl": "/images/u1-process-materials.jpeg"
+    "imageUrl": "/images/u1-process-materials.webp"
   },
   {
     "id": "u1-pioneer",
@@ -473,7 +473,7 @@
     ],
     "example": "Steve Jobs was a pioneer in making touch-screen phones.",
     "exampleVi": "Steve Jobs là người mở đường trong việc chế tạo điện thoại màn hình cảm ứng.",
-    "imageUrl": "/images/u1-pioneer.jpeg"
+    "imageUrl": "/images/u1-pioneer.webp"
   },
   {
     "id": "u1-downtime",
@@ -490,7 +490,7 @@
     ],
     "example": "When the Wi-Fi stops working, the office has one hour of downtime.",
     "exampleVi": "Khi Wi-Fi ngừng hoạt động, văn phòng có một giờ thời gian chết.",
-    "imageUrl": "/images/u1-downtime.jpeg"
+    "imageUrl": "/images/u1-downtime.webp"
   },
   {
     "id": "u1-canned-goods",
@@ -507,7 +507,7 @@
     ],
     "example": "Soup and beans in metal tins are canned goods.",
     "exampleVi": "Súp và đậu đựng trong hộp thiếc là hàng hóa đóng hộp.",
-    "imageUrl": "/images/u1-canned-goods.jpeg"
+    "imageUrl": "/images/u1-canned-goods.webp"
   },
   {
     "id": "u1-ongoing",
@@ -524,7 +524,7 @@
     ],
     "example": "Learning English is an ongoing journey that never stops.",
     "exampleVi": "Học tiếng Anh là một hành trình đang diễn ra và không bao giờ dừng lại.",
-    "imageUrl": "/images/u1-ongoing.jpeg"
+    "imageUrl": "/images/u1-ongoing.webp"
   },
   {
     "id": "u1-determine",
@@ -541,7 +541,7 @@
     ],
     "example": "Your hard work will determine your final grade.",
     "exampleVi": "Sự chăm chỉ của bạn sẽ quyết định điểm số cuối cùng của bạn.",
-    "imageUrl": "/images/u1-determine.jpeg"
+    "imageUrl": "/images/u1-determine.webp"
   },
   {
     "id": "u1-uniform-products",
@@ -558,7 +558,7 @@
     ],
     "example": "McDonald's makes uniform products so every burger tastes the same.",
     "exampleVi": "McDonald's tạo ra các sản phẩm đồng nhất nên chiếc burger nào cũng có vị giống nhau.",
-    "imageUrl": "/images/u1-uniform-products.jpeg"
+    "imageUrl": "/images/u1-uniform-products.webp"
   },
   {
     "id": "u2-quality-assurance",
@@ -575,7 +575,7 @@
     ],
     "example": "Quality assurance checks every phone before it goes into the box.",
     "exampleVi": "Bộ phận đảm bảo chất lượng kiểm tra từng chiếc điện thoại trước khi đóng hộp.",
-    "imageUrl": "/images/u2-quality-assurance.jpeg"
+    "imageUrl": "/images/u2-quality-assurance.webp"
   },
   {
     "id": "u2-strategic-vision",
@@ -592,7 +592,7 @@
     ],
     "example": "The boss has a strategic vision to make our shop number one in five years.",
     "exampleVi": "Ông chủ có tầm nhìn chiến lược đưa cửa hàng trở thành số một trong năm năm tới.",
-    "imageUrl": "/images/u2-strategic-vision.jpeg"
+    "imageUrl": "/images/u2-strategic-vision.webp"
   },
   {
     "id": "u2-resources-allocation",
@@ -609,7 +609,7 @@
     ],
     "example": "Resources allocation means deciding how much money goes to each team.",
     "exampleVi": "Phân bổ nguồn lực có nghĩa là quyết định xem mỗi nhóm được chia bao nhiêu tiền.",
-    "imageUrl": "/images/u2-resources-allocation.jpeg"
+    "imageUrl": "/images/u2-resources-allocation.webp"
   },
   {
     "id": "u2-linear-workflow",
@@ -626,7 +626,7 @@
     ],
     "example": "A linear workflow goes step by step: cut, cook, and serve.",
     "exampleVi": "Một quy trình làm việc tuyến tính diễn ra từng bước: cắt, nấu và phục vụ.",
-    "imageUrl": "/images/u2-linear-workflow.jpeg"
+    "imageUrl": "/images/u2-linear-workflow.webp"
   },
   {
     "id": "u2-performance-measurement",
@@ -643,7 +643,7 @@
     ],
     "example": "Performance measurement shows how fast and well our team works.",
     "exampleVi": "Đo lường hiệu suất cho thấy nhóm của chúng ta làm việc nhanh và tốt đến đâu.",
-    "imageUrl": "/images/u2-performance-measurement.jpeg"
+    "imageUrl": "/images/u2-performance-measurement.webp"
   },
   {
     "id": "u2-just-in-time-manufacturing",
@@ -660,7 +660,7 @@
     ],
     "example": "With just-in-time manufacturing, car tires arrive right when we need them.",
     "exampleVi": "Với sản xuất tức thời, lốp xe ô tô được chuyển đến đúng lúc chúng ta cần.",
-    "imageUrl": "/images/u2-just-in-time-manufacturing.jpeg"
+    "imageUrl": "/images/u2-just-in-time-manufacturing.webp"
   },
   {
     "id": "u2-lean-manufacturing",
@@ -677,7 +677,7 @@
     ],
     "example": "Lean manufacturing cuts out waste so we don't throw away good materials.",
     "exampleVi": "Sản xuất tinh gọn cắt giảm lãng phí để chúng ta không vứt bỏ nguyên liệu tốt.",
-    "imageUrl": "/images/u2-lean-manufacturing.jpeg"
+    "imageUrl": "/images/u2-lean-manufacturing.webp"
   },
   {
     "id": "u2-line-efficiency",
@@ -694,7 +694,7 @@
     ],
     "example": "Line efficiency improves when workers pass items faster without mistakes.",
     "exampleVi": "Hiệu suất dây chuyền tăng lên khi công nhân chuyển hàng nhanh hơn mà không mắc lỗi.",
-    "imageUrl": "/images/u2-line-efficiency.jpeg"
+    "imageUrl": "/images/u2-line-efficiency.webp"
   },
   {
     "id": "u2-production-yield",
@@ -710,7 +710,7 @@
     ],
     "example": "Out of 100 apples, 95 make good juice, so our production yield is 95%.",
     "exampleVi": "Trong 100 quả táo, có 95 quả ép ra nước ngon, nên tỷ lệ sản xuất đạt yêu cầu là 95%.",
-    "imageUrl": "/images/u2-production-yield.jpeg"
+    "imageUrl": "/images/u2-production-yield.webp"
   },
   {
     "id": "u2-production-bottleneck",
@@ -727,7 +727,7 @@
     ],
     "example": "One slow oven is a production bottleneck that delays all the pizzas.",
     "exampleVi": "Một chiếc lò nướng chậm là nút thắt sản xuất làm chậm trễ toàn bộ bánh pizza.",
-    "imageUrl": "/images/u2-production-bottleneck.jpeg"
+    "imageUrl": "/images/u2-production-bottleneck.webp"
   },
   {
     "id": "u2-oversee",
@@ -744,7 +744,7 @@
     ],
     "example": "A manager's job is to oversee the workers and make sure everything is okay.",
     "exampleVi": "Công việc của người quản lý là giám sát công nhân và đảm bảo mọi thứ đều ổn.",
-    "imageUrl": "/images/u2-oversee.jpeg"
+    "imageUrl": "/images/u2-oversee.webp"
   },
   {
     "id": "u2-infrastructure",
@@ -761,7 +761,7 @@
     ],
     "example": "Roads, bridges, and internet cables are important infrastructure.",
     "exampleVi": "Đường sá, cầu cống và cáp mạng là những cơ sở hạ tầng quan trọng.",
-    "imageUrl": "/images/u2-infrastructure.jpeg"
+    "imageUrl": "/images/u2-infrastructure.webp"
   },
   {
     "id": "u2-forward",
@@ -778,7 +778,7 @@
     ],
     "example": "We must push forward our new plan to grow the business.",
     "exampleVi": "Chúng ta phải đẩy mạnh kế hoạch mới để phát triển doanh nghiệp.",
-    "imageUrl": "/images/u2-forward.jpeg"
+    "imageUrl": "/images/u2-forward.webp"
   },
   {
     "id": "u2-align",
@@ -795,7 +795,7 @@
     ],
     "example": "We need to align our team goals so everyone runs in the same direction.",
     "exampleVi": "Chúng ta cần gắn kết mục tiêu của nhóm để mọi người cùng hướng về một phía.",
-    "imageUrl": "/images/u2-align.jpeg"
+    "imageUrl": "/images/u2-align.webp"
   },
   {
     "id": "u2-deficiency",
@@ -812,7 +812,7 @@
     ],
     "example": "Not drinking enough water causes a water deficiency in your body.",
     "exampleVi": "Không uống đủ nước gây ra tình trạng thiếu hụt nước trong cơ thể bạn.",
-    "imageUrl": "/images/u2-deficiency.jpeg"
+    "imageUrl": "/images/u2-deficiency.webp"
   },
   {
     "id": "u2-pinpoint",
@@ -829,7 +829,7 @@
     ],
     "example": "The doctor used an X-ray to pinpoint the exact broken bone.",
     "exampleVi": "Bác sĩ dùng phim chụp X-quang để chỉ ra chính xác chỗ xương bị gãy.",
-    "imageUrl": "/images/u2-pinpoint.jpeg"
+    "imageUrl": "/images/u2-pinpoint.webp"
   },
   {
     "id": "u2-remediate",
@@ -846,7 +846,7 @@
     ],
     "example": "We must remediate the software bug before users get angry.",
     "exampleVi": "Chúng ta phải khắc phục lỗi phần mềm trước khi người dùng nổi giận.",
-    "imageUrl": "/images/u2-remediate.jpeg"
+    "imageUrl": "/images/u2-remediate.webp"
   },
   {
     "id": "u2-implement",
@@ -863,7 +863,7 @@
     ],
     "example": "Tomorrow we will implement the new rule: no phones in meetings.",
     "exampleVi": "Ngày mai chúng ta sẽ triển khai quy định mới: không dùng điện thoại trong cuộc họp.",
-    "imageUrl": "/images/u2-implement.jpeg"
+    "imageUrl": "/images/u2-implement.webp"
   },
   {
     "id": "u2-replenish",
@@ -880,7 +880,7 @@
     ],
     "example": "When the milk bottle is empty, we replenish the fridge with a new one.",
     "exampleVi": "Khi chai sữa hết, chúng ta bổ sung vào tủ lạnh một chai mới.",
-    "imageUrl": "/images/u2-replenish.jpeg"
+    "imageUrl": "/images/u2-replenish.webp"
   },
   {
     "id": "u2-utilize",
@@ -897,7 +897,7 @@
     ],
     "example": "Smart cooks utilize leftover rice to make delicious fried rice.",
     "exampleVi": "Những đầu bếp khéo léo tận dụng cơm nguội để làm món cơm chiên ngon tuyệt.",
-    "imageUrl": "/images/u2-utilize.jpeg"
+    "imageUrl": "/images/u2-utilize.webp"
   },
   {
     "id": "u2-comply",
@@ -914,7 +914,7 @@
     ],
     "example": "All drivers must comply with the traffic lights and stop on red.",
     "exampleVi": "Mọi tài xế đều phải tuân theo đèn giao thông và dừng lại khi đèn đỏ.",
-    "imageUrl": "/images/u2-comply.jpeg"
+    "imageUrl": "/images/u2-comply.webp"
   },
   {
     "id": "u2-enhance",
@@ -931,7 +931,7 @@
     ],
     "example": "Adding fresh lemon will enhance the taste of your tea.",
     "exampleVi": "Thêm chanh tươi sẽ làm tăng cường hương vị cho ly trà của bạn.",
-    "imageUrl": "/images/u2-enhance.jpeg"
+    "imageUrl": "/images/u2-enhance.webp"
   },
   {
     "id": "u2-multiply",
@@ -948,7 +948,7 @@
     ],
     "example": "If you share a good post, the views will multiply very fast.",
     "exampleVi": "Nếu bạn chia sẻ một bài viết hay, lượt xem sẽ tăng nhanh gấp bội.",
-    "imageUrl": "/images/u2-multiply.jpeg"
+    "imageUrl": "/images/u2-multiply.webp"
   },
   {
     "id": "u2-prospective",
@@ -965,7 +965,7 @@
     ],
     "example": "We met three prospective buyers who might want to buy our house.",
     "exampleVi": "Chúng tôi đã gặp ba người mua tiềm năng có thể muốn mua ngôi nhà của chúng tôi.",
-    "imageUrl": "/images/u2-prospective.jpeg"
+    "imageUrl": "/images/u2-prospective.webp"
   },
   {
     "id": "u2-remediable",
@@ -982,7 +982,7 @@
     ],
     "example": "A flat tire is a remediable problem; we can fix it in ten minutes.",
     "exampleVi": "Lốp xe bị xẹp là vấn đề có thể khắc phục được; chúng tôi có thể sửa trong mười phút.",
-    "imageUrl": "/images/u2-remediable.jpeg"
+    "imageUrl": "/images/u2-remediable.webp"
   },
   {
     "id": "u2-performance-metrics",
@@ -999,7 +999,7 @@
     ],
     "example": "Sales per day and customer ratings are our main performance metrics.",
     "exampleVi": "Doanh số mỗi ngày và đánh giá của khách hàng là các chỉ số đo lường hiệu quả chính của chúng tôi.",
-    "imageUrl": "/images/u2-performance-metrics.jpeg"
+    "imageUrl": "/images/u2-performance-metrics.webp"
   },
   {
     "id": "u2-square-root",
@@ -1016,7 +1016,7 @@
     ],
     "example": "The square root of 9 is 3 because 3 times 3 equals 9.",
     "exampleVi": "Căn bậc hai của 9 là 3 vì 3 nhân 3 bằng 9.",
-    "imageUrl": "/images/u2-square-root.jpeg"
+    "imageUrl": "/images/u2-square-root.webp"
   },
   {
     "id": "u3-auditing",
@@ -1033,7 +1033,7 @@
     ],
     "example": "Auditing is like a teacher checking your math homework for mistakes.",
     "exampleVi": "Kiểm toán giống như việc giáo viên kiểm tra bài tập toán của bạn để tìm lỗi sai.",
-    "imageUrl": "/images/u3-auditing.jpeg"
+    "imageUrl": "/images/u3-auditing.webp"
   },
   {
     "id": "u3-forensic-accounting",
@@ -1050,7 +1050,7 @@
     ],
     "example": "Forensic accounting is like a detective hunting for stolen money.",
     "exampleVi": "Kế toán điều tra giống như thám tử truy tìm số tiền bị đánh cắp.",
-    "imageUrl": "/images/u3-forensic-accounting.jpeg"
+    "imageUrl": "/images/u3-forensic-accounting.webp"
   },
   {
     "id": "u3-accounting",
@@ -1067,7 +1067,7 @@
     ],
     "example": "Accounting tracks every dollar that comes in and goes out of a shop.",
     "exampleVi": "Kế toán theo dõi từng đồng tiền ra vào trong một cửa hàng.",
-    "imageUrl": "/images/u3-accounting.jpeg"
+    "imageUrl": "/images/u3-accounting.webp"
   },
   {
     "id": "u3-managerial-accounting",
@@ -1084,7 +1084,7 @@
     ],
     "example": "Managerial accounting helps the boss decide whether to open a new store.",
     "exampleVi": "Kế toán quản trị giúp ông chủ quyết định xem có nên mở thêm cửa hàng mới hay không.",
-    "imageUrl": "/images/u3-managerial-accounting.jpeg"
+    "imageUrl": "/images/u3-managerial-accounting.webp"
   },
   {
     "id": "u3-creative-accounting",
@@ -1101,7 +1101,7 @@
     ],
     "example": "Creative accounting uses clever tricks to make a poor company look rich.",
     "exampleVi": "Kế toán sáng tạo dùng các mẹo khôn khéo để làm một công ty nghèo trông có vẻ giàu.",
-    "imageUrl": "/images/u3-creative-accounting.jpeg"
+    "imageUrl": "/images/u3-creative-accounting.webp"
   },
   {
     "id": "u3-tax-accounting",
@@ -1118,7 +1118,7 @@
     ],
     "example": "Tax accounting calculates how much money the company must pay the government.",
     "exampleVi": "Kế toán thuế tính toán số tiền công ty phải nộp cho nhà nước.",
-    "imageUrl": "/images/u3-tax-accounting.jpeg"
+    "imageUrl": "/images/u3-tax-accounting.webp"
   },
   {
     "id": "u3-cost-accounting",
@@ -1135,7 +1135,7 @@
     ],
     "example": "Cost accounting tells us the exact cost to make one cup of coffee.",
     "exampleVi": "Kế toán chi phí cho chúng ta biết chính xác chi phí để làm ra một ly cà phê.",
-    "imageUrl": "/images/u3-cost-accounting.jpeg"
+    "imageUrl": "/images/u3-cost-accounting.webp"
   },
   {
     "id": "u3-bookkeeping",
@@ -1152,7 +1152,7 @@
     ],
     "example": "Bookkeeping means writing down daily sales and bills in a neat notebook.",
     "exampleVi": "Ghi sổ sách kế toán nghĩa là ghi chép doanh thu và hóa đơn hằng ngày vào sổ gọn gàng.",
-    "imageUrl": "/images/u3-bookkeeping.jpeg"
+    "imageUrl": "/images/u3-bookkeeping.webp"
   },
   {
     "id": "u3-an-income-statement",
@@ -1169,7 +1169,7 @@
     ],
     "example": "An income statement shows if a shop made a profit or lost money this year.",
     "exampleVi": "Báo cáo thu nhập cho biết năm nay cửa hàng có lãi hay bị lỗ.",
-    "imageUrl": "/images/u3-an-income-statement.jpeg"
+    "imageUrl": "/images/u3-an-income-statement.webp"
   },
   {
     "id": "u3-a-balance-sheet",
@@ -1185,7 +1185,7 @@
     ],
     "example": "A balance sheet is a snapshot of what you own and what you owe today.",
     "exampleVi": "Bảng cân đối kế toán là bức ảnh chụp những gì bạn sở hữu và những gì bạn nợ hôm nay.",
-    "imageUrl": "/images/u3-a-balance-sheet.jpeg"
+    "imageUrl": "/images/u3-a-balance-sheet.webp"
   },
   {
     "id": "u3-intangibles",
@@ -1202,7 +1202,7 @@
     ],
     "example": "Brand fame and software ideas are intangibles; you cannot touch them.",
     "exampleVi": "Danh tiếng thương hiệu và ý tưởng phần mềm là tài sản vô hình; bạn không thể chạm vào chúng.",
-    "imageUrl": "/images/u3-intangibles.jpeg"
+    "imageUrl": "/images/u3-intangibles.webp"
   },
   {
     "id": "u3-account-receivable",
@@ -1219,7 +1219,7 @@
     ],
     "example": "Account receivable is money your friends still owe you for lunch.",
     "exampleVi": "Các khoản phải thu là số tiền bạn bè vẫn còn nợ bạn từ bữa trưa.",
-    "imageUrl": "/images/u3-account-receivable.jpeg"
+    "imageUrl": "/images/u3-account-receivable.webp"
   },
   {
     "id": "u3-retained-earning",
@@ -1236,7 +1236,7 @@
     ],
     "example": "Retained earning is the profit a bakery keeps to buy a bigger oven.",
     "exampleVi": "Lợi nhuận giữ lại là khoản lãi tiệm bánh giữ lại để mua một chiếc lò nướng lớn hơn.",
-    "imageUrl": "/images/u3-retained-earning.jpeg"
+    "imageUrl": "/images/u3-retained-earning.webp"
   },
   {
     "id": "u3-equity",
@@ -1253,7 +1253,7 @@
     ],
     "example": "If your house is worth $100k and you owe $40k, your equity is $60k.",
     "exampleVi": "Nếu nhà bạn trị giá 100 nghìn đô và bạn nợ 40 nghìn đô, vốn chủ sở hữu của bạn là 60 nghìn đô.",
-    "imageUrl": "/images/u3-equity.jpeg"
+    "imageUrl": "/images/u3-equity.webp"
   },
   {
     "id": "u3-goodwill",
@@ -1270,7 +1270,7 @@
     ],
     "example": "Goodwill is the extra value of a famous name like Apple or Nike.",
     "exampleVi": "Lợi thế thương mại là giá trị cộng thêm của một cái tên nổi tiếng như Apple hay Nike.",
-    "imageUrl": "/images/u3-goodwill.jpeg"
+    "imageUrl": "/images/u3-goodwill.webp"
   },
   {
     "id": "u3-a-cash-flow-statement",
@@ -1287,7 +1287,7 @@
     ],
     "example": "A cash flow statement tracks real cash moving in and out of your wallet.",
     "exampleVi": "Báo cáo lưu chuyển tiền tệ theo dõi dòng tiền thực tế ra vào ví của bạn.",
-    "imageUrl": "/images/u3-a-cash-flow-statement.jpeg"
+    "imageUrl": "/images/u3-a-cash-flow-statement.webp"
   },
   {
     "id": "u3-asset",
@@ -1304,7 +1304,7 @@
     ],
     "example": "A delivery van or a laptop is a useful asset for a business.",
     "exampleVi": "Một chiếc xe giao hàng hoặc một chiếc laptop là tài sản hữu ích cho doanh nghiệp.",
-    "imageUrl": "/images/u3-asset.jpeg"
+    "imageUrl": "/images/u3-asset.webp"
   },
   {
     "id": "u3-liabilities",
@@ -1321,7 +1321,7 @@
     ],
     "example": "Unpaid bank loans and electric bills are liabilities you must pay.",
     "exampleVi": "Khoản vay ngân hàng chưa trả và hóa đơn tiền điện là các khoản nợ phải trả.",
-    "imageUrl": "/images/u3-liabilities.jpeg"
+    "imageUrl": "/images/u3-liabilities.webp"
   },
   {
     "id": "u3-accounts-payable",
@@ -1338,7 +1338,7 @@
     ],
     "example": "Accounts payable is the bill a cafe still owes to its milk supplier.",
     "exampleVi": "Các khoản phải trả là hóa đơn mà quán cà phê vẫn còn nợ nhà cung cấp sữa.",
-    "imageUrl": "/images/u3-accounts-payable.jpeg"
+    "imageUrl": "/images/u3-accounts-payable.webp"
   },
   {
     "id": "u3-deferred-tax-liabilities",
@@ -1355,7 +1355,7 @@
     ],
     "example": "Deferred tax liabilities are taxes a company can legally pay next year.",
     "exampleVi": "Nợ thuế hoãn lại là khoản thuế mà công ty được phép hợp pháp đóng vào năm sau.",
-    "imageUrl": "/images/u3-deferred-tax-liabilities.jpeg"
+    "imageUrl": "/images/u3-deferred-tax-liabilities.webp"
   },
   {
     "id": "u3-embellishing-things",
@@ -1372,7 +1372,7 @@
     ],
     "example": "Embellishing things means adding fake details to make a story sound better.",
     "exampleVi": "Thêm thắt nghĩa là thêm các chi tiết giả để câu chuyện nghe hay hơn.",
-    "imageUrl": "/images/u3-embellishing-things.jpeg"
+    "imageUrl": "/images/u3-embellishing-things.webp"
   },
   {
     "id": "u3-loopholes",
@@ -1389,7 +1389,7 @@
     ],
     "example": "Smart lawyers find loopholes in the rules to pay less tax.",
     "exampleVi": "Những luật sư giỏi tìm ra khe hở trong quy định để đóng ít thuế hơn.",
-    "imageUrl": "/images/u3-loopholes.jpeg"
+    "imageUrl": "/images/u3-loopholes.webp"
   },
   {
     "id": "u3-financial-accounting",
@@ -1406,7 +1406,7 @@
     ],
     "example": "Financial accounting prepares clear reports for banks and investors.",
     "exampleVi": "Kế toán tài chính lập các báo cáo rõ ràng cho ngân hàng và nhà đầu tư.",
-    "imageUrl": "/images/u3-financial-accounting.jpeg"
+    "imageUrl": "/images/u3-financial-accounting.webp"
   },
   {
     "id": "u3-project-accounting",
@@ -1423,7 +1423,7 @@
     ],
     "example": "Project accounting tracks the budget for building one single bridge.",
     "exampleVi": "Kế toán dự án theo dõi ngân sách để xây dựng một cây cầu duy nhất.",
-    "imageUrl": "/images/u3-project-accounting.jpeg"
+    "imageUrl": "/images/u3-project-accounting.webp"
   },
   {
     "id": "u3-government-accounting",
@@ -1440,7 +1440,7 @@
     ],
     "example": "Government accounting tracks how a city spends tax money on schools and roads.",
     "exampleVi": "Kế toán nhà nước theo dõi cách thành phố chi tiền thuế cho trường học và đường sá.",
-    "imageUrl": "/images/u3-government-accounting.jpeg"
+    "imageUrl": "/images/u3-government-accounting.webp"
   },
   {
     "id": "u3-financial-theft",
@@ -1457,7 +1457,7 @@
     ],
     "example": "Stealing cash from the company safe is financial theft.",
     "exampleVi": "Ăn trộm tiền mặt từ két sắt công ty là hành vi biển thủ tài chính.",
-    "imageUrl": "/images/u3-financial-theft.jpeg"
+    "imageUrl": "/images/u3-financial-theft.webp"
   },
   {
     "id": "u3-tax-evasion",
@@ -1474,7 +1474,7 @@
     ],
     "example": "Hiding your income to avoid paying taxes is illegal tax evasion.",
     "exampleVi": "Giấu thu nhập để tránh đóng thuế là hành vi trốn thuế bất hợp pháp.",
-    "imageUrl": "/images/u3-tax-evasion.jpeg"
+    "imageUrl": "/images/u3-tax-evasion.webp"
   },
   {
     "id": "u3-securities-fraud",
@@ -1491,7 +1491,7 @@
     ],
     "example": "Lying about company profits to sell stocks is securities fraud.",
     "exampleVi": "Nói dối về lợi nhuận công ty để bán cổ phiếu là gian lận chứng khoán.",
-    "imageUrl": "/images/u3-securities-fraud.jpeg"
+    "imageUrl": "/images/u3-securities-fraud.webp"
   },
   {
     "id": "u3-bankruptcy",
@@ -1508,7 +1508,7 @@
     ],
     "example": "When a shop runs out of money and cannot pay bills, it faces bankruptcy.",
     "exampleVi": "Khi cửa hàng cạn tiền và không thể trả hóa đơn, nó phải đối mặt với phá sản.",
-    "imageUrl": "/images/u3-bankruptcy.jpeg"
+    "imageUrl": "/images/u3-bankruptcy.webp"
   },
   {
     "id": "u3-related-lawsuits",
@@ -1525,7 +1525,7 @@
     ],
     "example": "After the car crash, there were several related lawsuits in court.",
     "exampleVi": "Sau vụ tai nạn xe hơi, có một vài vụ kiện liên quan tại tòa án.",
-    "imageUrl": "/images/u3-related-lawsuits.jpeg"
+    "imageUrl": "/images/u3-related-lawsuits.webp"
   },
   {
     "id": "u3-money-laundering",
@@ -1542,7 +1542,7 @@
     ],
     "example": "Money laundering turns dirty crime cash into clean bank money.",
     "exampleVi": "Rửa tiền biến tiền bẩn từ tội phạm thành tiền sạch trong ngân hàng.",
-    "imageUrl": "/images/u3-money-laundering.jpeg"
+    "imageUrl": "/images/u3-money-laundering.webp"
   },
   {
     "id": "u3-divorce-proceedings",
@@ -1559,7 +1559,7 @@
     ],
     "example": "During divorce proceedings, the couple splits their house and savings.",
     "exampleVi": "Trong quá trình phân chia tài sản khi ly hôn, hai vợ chồng chia đôi ngôi nhà và tiền tiết kiệm.",
-    "imageUrl": "/images/u3-divorce-proceedings.jpeg"
+    "imageUrl": "/images/u3-divorce-proceedings.webp"
   },
   {
     "id": "u3-defaulting-on-debt",
@@ -1576,7 +1576,7 @@
     ],
     "example": "Missing three house payments means defaulting on debt.",
     "exampleVi": "Bỏ lỡ ba kỳ trả góp tiền nhà đồng nghĩa với việc vỡ nợ.",
-    "imageUrl": "/images/u3-defaulting-on-debt.jpeg"
+    "imageUrl": "/images/u3-defaulting-on-debt.webp"
   },
   {
     "id": "u3-bootstrapping",
@@ -1593,7 +1593,7 @@
     ],
     "example": "She started her bakery by bootstrapping with only $500 of her own savings.",
     "exampleVi": "Cô ấy khởi nghiệp tiệm bánh bằng cách tự lực với chỉ 500 đô la tiền tiết kiệm của mình.",
-    "imageUrl": "/images/u3-bootstrapping.jpeg"
+    "imageUrl": "/images/u3-bootstrapping.webp"
   },
   {
     "id": "u3-credibility",
@@ -1610,7 +1610,7 @@
     ],
     "example": "Always telling the truth builds strong credibility with customers.",
     "exampleVi": "Luôn nói sự thật giúp xây dựng sự tín nhiệm vững chắc với khách hàng.",
-    "imageUrl": "/images/u3-credibility.jpeg"
+    "imageUrl": "/images/u3-credibility.webp"
   },
   {
     "id": "u3-decelerate",
@@ -1627,7 +1627,7 @@
     ],
     "example": "When you see a red light, you press the brake to decelerate.",
     "exampleVi": "Khi thấy đèn đỏ, bạn đạp phanh để giảm tốc.",
-    "imageUrl": "/images/u3-decelerate.jpeg"
+    "imageUrl": "/images/u3-decelerate.webp"
   },
   {
     "id": "u3-falsify",
@@ -1644,7 +1644,7 @@
     ],
     "example": "Never falsify your test score; the teacher will find out.",
     "exampleVi": "Đừng bao giờ làm sai lệch điểm kiểm tra; giáo viên sẽ phát hiện ra đấy.",
-    "imageUrl": "/images/u3-falsify.jpeg"
+    "imageUrl": "/images/u3-falsify.webp"
   },
   {
     "id": "u3-flatten-out",
@@ -1661,7 +1661,7 @@
     ],
     "example": "After growing fast in summer, ice cream sales flatten out in autumn.",
     "exampleVi": "Sau khi tăng nhanh vào mùa hè, doanh số bán kem chững lại vào mùa thu.",
-    "imageUrl": "/images/u3-flatten-out.jpeg"
+    "imageUrl": "/images/u3-flatten-out.webp"
   },
   {
     "id": "u3-hover",
@@ -1678,7 +1678,7 @@
     ],
     "example": "Prices hover around $10, never going much higher or lower.",
     "exampleVi": "Giá cả dao động quanh mức 10 đô la, không tăng hay giảm nhiều.",
-    "imageUrl": "/images/u3-hover.jpeg"
+    "imageUrl": "/images/u3-hover.webp"
   },
   {
     "id": "u3-incur",
@@ -1695,7 +1695,7 @@
     ],
     "example": "If you return a library book late, you will incur a small fine.",
     "exampleVi": "Nếu trả sách thư viện trễ, bạn sẽ phải gánh chịu một khoản tiền phạt nhỏ.",
-    "imageUrl": "/images/u3-incur.jpeg"
+    "imageUrl": "/images/u3-incur.webp"
   },
   {
     "id": "u3-level-off",
@@ -1712,7 +1712,7 @@
     ],
     "example": "After climbing up, the mountain road starts to level off.",
     "exampleVi": "Sau khi lên dốc, con đường núi bắt đầu trở nên bằng phẳng ổn định.",
-    "imageUrl": "/images/u3-level-off.jpeg"
+    "imageUrl": "/images/u3-level-off.webp"
   },
   {
     "id": "u3-misleading",
@@ -1729,7 +1729,7 @@
     ],
     "example": "A giant burger photo for a tiny burger is a misleading ad.",
     "exampleVi": "Ảnh chiếc burger khổng lồ cho một chiếc bánh tí hon là quảng cáo gây hiểu lầm.",
-    "imageUrl": "/images/u3-misleading.jpeg"
+    "imageUrl": "/images/u3-misleading.webp"
   },
   {
     "id": "u3-patent",
@@ -1746,7 +1746,7 @@
     ],
     "example": "A patent stops others from copying your new invention.",
     "exampleVi": "Bằng sáng chế ngăn người khác sao chép phát minh mới của bạn.",
-    "imageUrl": "/images/u3-patent.jpeg"
+    "imageUrl": "/images/u3-patent.webp"
   },
   {
     "id": "u3-trademark",
@@ -1763,7 +1763,7 @@
     ],
     "example": "The Nike swoosh logo is a famous trademark.",
     "exampleVi": "Logo dấu phẩy của Nike là một nhãn hiệu nổi tiếng.",
-    "imageUrl": "/images/u3-trademark.jpeg"
+    "imageUrl": "/images/u3-trademark.webp"
   },
   {
     "id": "u3-acceleration",
@@ -1780,7 +1780,7 @@
     ],
     "example": "Pressing the gas pedal gives the car quick acceleration.",
     "exampleVi": "Đạp chân ga giúp chiếc xe tăng tốc nhanh chóng.",
-    "imageUrl": "/images/u3-acceleration.jpeg"
+    "imageUrl": "/images/u3-acceleration.webp"
   },
   {
     "id": "u3-fluctuation",
@@ -1797,7 +1797,7 @@
     ],
     "example": "Gas prices change every week; that up-and-down is fluctuation.",
     "exampleVi": "Giá xăng thay đổi mỗi tuần; sự lên xuống đó gọi là dao động.",
-    "imageUrl": "/images/u3-fluctuation.jpeg"
+    "imageUrl": "/images/u3-fluctuation.webp"
   },
   {
     "id": "u3-roughly",
@@ -1814,7 +1814,7 @@
     ],
     "example": "There are roughly 30 students in the class, maybe 29 or 31.",
     "exampleVi": "Trong lớp có khoảng chừng 30 học sinh, có thể là 29 hoặc 31 bạn.",
-    "imageUrl": "/images/u3-roughly.jpeg"
+    "imageUrl": "/images/u3-roughly.webp"
   },
   {
     "id": "u3-recession",
@@ -1831,7 +1831,7 @@
     ],
     "example": "During a recession, people spend less money and shops sell less.",
     "exampleVi": "Trong thời kỳ kinh tế suy thoái, mọi người chi tiêu ít hơn và cửa hàng bán được ít hơn.",
-    "imageUrl": "/images/u3-recession.jpeg"
+    "imageUrl": "/images/u3-recession.webp"
   },
   {
     "id": "u3-recovered-steadily",
@@ -1848,7 +1848,7 @@
     ],
     "example": "After being sick, he recovered steadily and felt stronger each day.",
     "exampleVi": "Sau khi bị ốm, anh ấy hồi phục đều đặn và cảm thấy khỏe hơn mỗi ngày.",
-    "imageUrl": "/images/u3-recovered-steadily.jpeg"
+    "imageUrl": "/images/u3-recovered-steadily.webp"
   },
   {
     "id": "u3-reach-the-peak",
@@ -1865,7 +1865,7 @@
     ],
     "example": "Hotel prices reach the peak during the summer holiday.",
     "exampleVi": "Giá khách sạn chạm đỉnh vào kỳ nghỉ hè.",
-    "imageUrl": "/images/u3-reach-the-peak.jpeg"
+    "imageUrl": "/images/u3-reach-the-peak.webp"
   },
   {
     "id": "u3-statement",
@@ -1882,7 +1882,7 @@
     ],
     "example": "My bank sends me a monthly statement showing everything I bought.",
     "exampleVi": "Ngân hàng gửi cho tôi bản sao kê hàng tháng hiển thị mọi thứ tôi đã mua.",
-    "imageUrl": "/images/u3-statement.jpeg"
+    "imageUrl": "/images/u3-statement.webp"
   },
   {
     "id": "u3-obligation",
@@ -1899,7 +1899,7 @@
     ],
     "example": "When you borrow a friend's bike, you have an obligation to return it safely.",
     "exampleVi": "Khi mượn xe đạp của bạn, bạn có nghĩa vụ phải trả lại nguyên vẹn.",
-    "imageUrl": "/images/u3-obligation.jpeg"
+    "imageUrl": "/images/u3-obligation.webp"
   },
   {
     "id": "u3-volatile",
@@ -1916,7 +1916,7 @@
     ],
     "example": "Bitcoin prices are volatile because they jump up and down wildly.",
     "exampleVi": "Giá Bitcoin rất dễ biến động vì nó tăng giảm thất thường.",
-    "imageUrl": "/images/u3-volatile.jpeg"
+    "imageUrl": "/images/u3-volatile.webp"
   },
   {
     "id": "u4-financial-backer",
@@ -1933,7 +1933,7 @@
     ],
     "example": "A rich uncle acted as a financial backer to help me open my cafe.",
     "exampleVi": "Một người chú giàu có đóng vai trò là người cấp vốn giúp tôi mở quán cà phê.",
-    "imageUrl": "/images/u4-financial-backer.jpeg"
+    "imageUrl": "/images/u4-financial-backer.webp"
   },
   {
     "id": "u4-mortgage-loan",
@@ -1950,7 +1950,7 @@
     ],
     "example": "My parents got a 20-year mortgage loan from the bank to buy a house.",
     "exampleVi": "Bố mẹ tôi vay thế chấp ngân hàng kỳ hạn 20 năm để mua nhà.",
-    "imageUrl": "/images/u4-mortgage-loan.jpeg"
+    "imageUrl": "/images/u4-mortgage-loan.webp"
   },
   {
     "id": "u4-stock-market",
@@ -1967,7 +1967,7 @@
     ],
     "example": "People buy and sell shares of big companies like Apple on the stock market.",
     "exampleVi": "Mọi người mua bán cổ phần của các công ty lớn như Apple trên thị trường chứng khoán.",
-    "imageUrl": "/images/u4-stock-market.jpeg"
+    "imageUrl": "/images/u4-stock-market.webp"
   },
   {
     "id": "u4-interest-rates",
@@ -1984,7 +1984,7 @@
     ],
     "example": "When interest rates are high, borrowing money from a bank costs more.",
     "exampleVi": "Khi lãi suất cao, việc vay tiền từ ngân hàng sẽ tốn kém hơn.",
-    "imageUrl": "/images/u4-interest-rates.jpeg"
+    "imageUrl": "/images/u4-interest-rates.webp"
   },
   {
     "id": "u4-return-on-investment",
@@ -2001,7 +2001,7 @@
     ],
     "example": "You spend $100 on a lemonade stand and make $150; that is a good return on investment.",
     "exampleVi": "Bạn bỏ ra 100 đô làm quầy nước chanh và thu về 150 đô; đó là tỷ suất hoàn vốn tốt.",
-    "imageUrl": "/images/u4-return-on-investment.jpeg"
+    "imageUrl": "/images/u4-return-on-investment.webp"
   },
   {
     "id": "u4-mutual-fund",
@@ -2018,7 +2018,7 @@
     ],
     "example": "A mutual fund pools money from many normal people to buy lots of stocks.",
     "exampleVi": "Quỹ tương hỗ gom tiền từ nhiều người dân bình thường để mua nhiều loại cổ phiếu.",
-    "imageUrl": "/images/u4-mutual-fund.jpeg"
+    "imageUrl": "/images/u4-mutual-fund.webp"
   },
   {
     "id": "u4-hedge-fund",
@@ -2035,7 +2035,7 @@
     ],
     "example": "A hedge fund is a special investment club mostly for very rich people.",
     "exampleVi": "Quỹ phòng hộ là một câu lạc bộ đầu tư đặc biệt chủ yếu dành cho người rất giàu.",
-    "imageUrl": "/images/u4-hedge-fund.jpeg"
+    "imageUrl": "/images/u4-hedge-fund.webp"
   },
   {
     "id": "u4-level-playing-field",
@@ -2052,7 +2052,7 @@
     ],
     "example": "Fair rules give small shops and big chains a level playing field.",
     "exampleVi": "Quy định công bằng mang lại cho cửa hàng nhỏ và chuỗi lớn một sân chơi bình đẳng.",
-    "imageUrl": "/images/u4-level-playing-field.jpeg"
+    "imageUrl": "/images/u4-level-playing-field.webp"
   },
   {
     "id": "u4-principal",
@@ -2069,7 +2069,7 @@
     ],
     "example": "If you borrow $1,000, the $1,000 is the principal, before adding interest.",
     "exampleVi": "Nếu bạn vay 1.000 đô la, 1.000 đô la đó là tiền gốc trước khi cộng thêm tiền lãi.",
-    "imageUrl": "/images/u4-principal.jpeg"
+    "imageUrl": "/images/u4-principal.webp"
   },
   {
     "id": "u4-funding",
@@ -2086,7 +2086,7 @@
     ],
     "example": "The new hospital got funding from the city government.",
     "exampleVi": "Bệnh viện mới nhận được kinh phí từ chính quyền thành phố.",
-    "imageUrl": "/images/u4-funding.jpeg"
+    "imageUrl": "/images/u4-funding.webp"
   },
   {
     "id": "u4-joint-venture",
@@ -2103,7 +2103,7 @@
     ],
     "example": "Sony and Ericsson formed a joint venture to make phones together.",
     "exampleVi": "Sony và Ericsson đã lập một công ty liên doanh để cùng nhau sản xuất điện thoại.",
-    "imageUrl": "/images/u4-joint-venture.jpeg"
+    "imageUrl": "/images/u4-joint-venture.webp"
   },
   {
     "id": "u4-security",
@@ -2120,7 +2120,7 @@
     ],
     "example": "The bank asked for his car as security before giving him a loan.",
     "exampleVi": "Ngân hàng yêu cầu chiếc ô tô của anh ấy làm tài sản thế chấp trước khi cho vay.",
-    "imageUrl": "/images/u4-security.jpeg"
+    "imageUrl": "/images/u4-security.webp"
   },
   {
     "id": "u4-sleep-on-it",
@@ -2137,7 +2137,7 @@
     ],
     "example": "Don't buy the expensive car today; sleep on it and decide tomorrow.",
     "exampleVi": "Đừng mua chiếc xe đắt tiền đó hôm nay; hãy suy nghĩ thêm qua đêm rồi quyết định vào ngày mai.",
-    "imageUrl": "/images/u4-sleep-on-it.jpeg"
+    "imageUrl": "/images/u4-sleep-on-it.webp"
   },
   {
     "id": "u4-accredited",
@@ -2154,7 +2154,7 @@
     ],
     "example": "Harvard is an accredited university, officially recognized for quality.",
     "exampleVi": "Harvard là một trường đại học được công nhận chính thức về chất lượng.",
-    "imageUrl": "/images/u4-accredited.jpeg"
+    "imageUrl": "/images/u4-accredited.webp"
   },
   {
     "id": "u4-acquisition",
@@ -2171,7 +2171,7 @@
     ],
     "example": "Facebook's acquisition of Instagram made both apps part of one company.",
     "exampleVi": "Thương vụ mua lại Instagram của Facebook đã gộp cả hai ứng dụng vào cùng một công ty.",
-    "imageUrl": "/images/u4-acquisition.jpeg"
+    "imageUrl": "/images/u4-acquisition.webp"
   },
   {
     "id": "u4-bondholder",
@@ -2188,7 +2188,7 @@
     ],
     "example": "A bondholder lends money to a company and gets paid back with interest.",
     "exampleVi": "Trái chủ cho công ty vay tiền và được hoàn trả kèm theo tiền lãi.",
-    "imageUrl": "/images/u4-bondholder.jpeg"
+    "imageUrl": "/images/u4-bondholder.webp"
   },
   {
     "id": "u4-creditor",
@@ -2205,7 +2205,7 @@
     ],
     "example": "If you borrow $20 from Tom, Tom is your creditor until you pay him back.",
     "exampleVi": "Nếu bạn vay Tom 20 đô la, Tom là chủ nợ của bạn cho đến khi bạn trả lại tiền.",
-    "imageUrl": "/images/u4-creditor.jpeg"
+    "imageUrl": "/images/u4-creditor.webp"
   },
   {
     "id": "u4-due-diligence",
@@ -2222,7 +2222,7 @@
     ],
     "example": "Checking a used car's engine before buying it is smart due diligence.",
     "exampleVi": "Kiểm tra kỹ động cơ xe cũ trước khi mua là sự thẩm định chuyên sâu khôn ngoan.",
-    "imageUrl": "/images/u4-due-diligence.jpeg"
+    "imageUrl": "/images/u4-due-diligence.webp"
   },
   {
     "id": "u4-derivative",
@@ -2239,7 +2239,7 @@
     ],
     "example": "A derivative is a financial contract whose price comes from oil, gold, or stocks.",
     "exampleVi": "Công cụ phái sinh là hợp đồng tài chính có giá trị phụ thuộc vào dầu mỏ, vàng hoặc cổ phiếu.",
-    "imageUrl": "/images/u4-derivative.jpeg"
+    "imageUrl": "/images/u4-derivative.webp"
   },
   {
     "id": "u4-fend-off",
@@ -2256,7 +2256,7 @@
     ],
     "example": "A good umbrella helps you fend off the rain; a lawyer helps fend off lawsuits.",
     "exampleVi": "Một chiếc ô tốt giúp bạn che mưa; một luật sư giỏi giúp bạn chống đỡ các vụ kiện.",
-    "imageUrl": "/images/u4-fend-off.jpeg"
+    "imageUrl": "/images/u4-fend-off.webp"
   },
   {
     "id": "u4-legislation",
@@ -2273,7 +2273,7 @@
     ],
     "example": "New legislation makes it illegal to use a phone while driving.",
     "exampleVi": "Luật pháp mới quy định việc dùng điện thoại khi đang lái xe là bất hợp pháp.",
-    "imageUrl": "/images/u4-legislation.jpeg"
+    "imageUrl": "/images/u4-legislation.webp"
   },
   {
     "id": "u4-leverage",
@@ -2290,7 +2290,7 @@
     ],
     "example": "Using borrowed money to buy a bigger house is financial leverage.",
     "exampleVi": "Dùng tiền đi vay để mua một ngôi nhà lớn hơn chính là đòn bẩy tài chính.",
-    "imageUrl": "/images/u4-leverage.jpeg"
+    "imageUrl": "/images/u4-leverage.webp"
   },
   {
     "id": "u4-short-selling",
@@ -2307,7 +2307,7 @@
     ],
     "example": "Short selling is betting that a stock price will go down, not up.",
     "exampleVi": "Bán khống là đặt cược rằng giá cổ phiếu sẽ giảm xuống chứ không tăng lên.",
-    "imageUrl": "/images/u4-short-selling.jpeg"
+    "imageUrl": "/images/u4-short-selling.webp"
   },
   {
     "id": "u4-take-over",
@@ -2324,7 +2324,7 @@
     ],
     "example": "The big supermarket did a take-over and bought the small local grocery store.",
     "exampleVi": "Siêu thị lớn đã thực hiện một vụ tiếp quản và mua lại cửa hàng tạp hóa nhỏ ở địa phương.",
-    "imageUrl": "/images/u4-take-over.jpeg"
+    "imageUrl": "/images/u4-take-over.webp"
   },
   {
     "id": "u5-bureaucracy",
@@ -2341,7 +2341,7 @@
     ],
     "example": "Because of too much bureaucracy, getting one stamp took three hours and five forms.",
     "exampleVi": "Vì bộ máy quan liêu rườm rà, xin một con dấu mất tới ba tiếng và năm tờ đơn.",
-    "imageUrl": "/images/u5-bureaucracy.jpeg"
+    "imageUrl": "/images/u5-bureaucracy.webp"
   },
   {
     "id": "u5-corruption",
@@ -2358,7 +2358,7 @@
     ],
     "example": "A police officer taking a bribe to hide a ticket is corruption.",
     "exampleVi": "Một cảnh sát nhận hối lộ để bỏ qua vé phạt là hành vi tham nhũng.",
-    "imageUrl": "/images/u5-corruption.jpeg"
+    "imageUrl": "/images/u5-corruption.webp"
   },
   {
     "id": "u5-health-consciousness",
@@ -2375,7 +2375,7 @@
     ],
     "example": "People with high health consciousness check food labels and exercise daily.",
     "exampleVi": "Những người có ý thức sức khỏe cao luôn kiểm tra nhãn thực phẩm và tập thể dục hằng ngày.",
-    "imageUrl": "/images/u5-health-consciousness.jpeg"
+    "imageUrl": "/images/u5-health-consciousness.webp"
   },
   {
     "id": "u5-buying-habits",
@@ -2392,7 +2392,7 @@
     ],
     "example": "Online shopping changed our buying habits from going to malls to clicking at home.",
     "exampleVi": "Mua sắm trực tuyến đã thay đổi thói quen mua hàng từ đi trung tâm thương mại sang bấm nút tại nhà.",
-    "imageUrl": "/images/u5-buying-habits.jpeg"
+    "imageUrl": "/images/u5-buying-habits.webp"
   },
   {
     "id": "u5-green-issues",
@@ -2409,7 +2409,7 @@
     ],
     "example": "Plastic in the ocean and cutting trees are major green issues.",
     "exampleVi": "Rác thải nhựa dưới đại dương và nạn chặt phá rừng là những vấn đề xanh lớn.",
-    "imageUrl": "/images/u5-green-issues.jpeg"
+    "imageUrl": "/images/u5-green-issues.webp"
   },
   {
     "id": "u5-inflation",
@@ -2426,7 +2426,7 @@
     ],
     "example": "Because of inflation, a cup of coffee that cost $2 now costs $3.",
     "exampleVi": "Do lạm phát, một ly cà phê trước đây giá 2 đô la nay đã tăng lên 3 đô la.",
-    "imageUrl": "/images/u5-inflation.jpeg"
+    "imageUrl": "/images/u5-inflation.webp"
   },
   {
     "id": "u5-depression",
@@ -2443,7 +2443,7 @@
     ],
     "example": "Feeling very sad for weeks without energy is a sign of depression.",
     "exampleVi": "Cảm thấy rất buồn bã suốt nhiều tuần và không có năng lượng là dấu hiệu của bệnh trầm cảm.",
-    "imageUrl": "/images/u5-depression.jpeg"
+    "imageUrl": "/images/u5-depression.webp"
   },
   {
     "id": "u5-life-expectancy",
@@ -2460,7 +2460,7 @@
     ],
     "example": "Better hospitals help raise average life expectancy to 80 years.",
     "exampleVi": "Bệnh viện tốt hơn giúp nâng tuổi thọ trung bình lên 80 tuổi.",
-    "imageUrl": "/images/u5-life-expectancy.jpeg"
+    "imageUrl": "/images/u5-life-expectancy.webp"
   },
   {
     "id": "u5-consumer-spending",
@@ -2477,7 +2477,7 @@
     ],
     "example": "During holidays, consumer spending goes up as people buy gifts.",
     "exampleVi": "Vào các dịp lễ, chi tiêu của người tiêu dùng tăng lên vì mọi người mua quà tặng.",
-    "imageUrl": "/images/u5-consumer-spending.jpeg"
+    "imageUrl": "/images/u5-consumer-spending.webp"
   },
   {
     "id": "u5-waste-disposal",
@@ -2494,7 +2494,7 @@
     ],
     "example": "Putting trash into recycling bins is safe waste disposal.",
     "exampleVi": "Bỏ rác vào thùng tái chế là cách xử lý chất thải an toàn.",
-    "imageUrl": "/images/u5-waste-disposal.jpeg"
+    "imageUrl": "/images/u5-waste-disposal.webp"
   },
   {
     "id": "u5-carbon-credits",
@@ -2511,7 +2511,7 @@
     ],
     "example": "A factory buys carbon credits to pay for planting trees when it pollutes.",
     "exampleVi": "Một nhà máy mua tín chỉ carbon để trả tiền trồng cây bù lại lượng khí thải gây ô nhiễm.",
-    "imageUrl": "/images/u5-carbon-credits.jpeg"
+    "imageUrl": "/images/u5-carbon-credits.webp"
   },
   {
     "id": "u5-pressure-groups",
@@ -2528,7 +2528,7 @@
     ],
     "example": "Pressure groups protest outside city hall to ask for cleaner parks.",
     "exampleVi": "Các nhóm gây áp lực biểu tình bên ngoài tòa thị chính để yêu cầu công viên sạch đẹp hơn.",
-    "imageUrl": "/images/u5-pressure-groups.jpeg"
+    "imageUrl": "/images/u5-pressure-groups.webp"
   },
   {
     "id": "u5-global-warming",
@@ -2545,7 +2545,7 @@
     ],
     "example": "Global warming is making summers hotter and melting polar ice.",
     "exampleVi": "Sự nóng lên toàn cầu đang làm mùa hè nóng hơn và làm tan băng ở hai cực.",
-    "imageUrl": "/images/u5-global-warming.jpeg"
+    "imageUrl": "/images/u5-global-warming.webp"
   },
   {
     "id": "u5-communications-technology",
@@ -2562,7 +2562,7 @@
     ],
     "example": "Video calls and 5G phones are modern communications technology.",
     "exampleVi": "Cuộc gọi video và điện thoại 5G là công nghệ truyền thông hiện đại.",
-    "imageUrl": "/images/u5-communications-technology.jpeg"
+    "imageUrl": "/images/u5-communications-technology.webp"
   },
   {
     "id": "u5-industrial-emissions",
@@ -2579,7 +2579,7 @@
     ],
     "example": "Smoke coming out of factory chimneys is industrial emissions.",
     "exampleVi": "Khói bốc ra từ ống khói nhà máy là khí thải công nghiệp.",
-    "imageUrl": "/images/u5-industrial-emissions.jpeg"
+    "imageUrl": "/images/u5-industrial-emissions.webp"
   },
   {
     "id": "u5-dump",
@@ -2596,7 +2596,7 @@
     ],
     "example": "Do not dump old paint or trash into the river.",
     "exampleVi": "Đừng đổ sơn cũ hay rác thải xuống dòng sông.",
-    "imageUrl": "/images/u5-dump.jpeg"
+    "imageUrl": "/images/u5-dump.webp"
   },
   {
     "id": "u5-protagonist",
@@ -2613,7 +2613,7 @@
     ],
     "example": "Harry Potter is the main protagonist in his story.",
     "exampleVi": "Harry Potter là nhân vật chính trong câu chuyện của cậu ấy.",
-    "imageUrl": "/images/u5-protagonist.jpeg"
+    "imageUrl": "/images/u5-protagonist.webp"
   },
   {
     "id": "u5-recoup",
@@ -2630,7 +2630,7 @@
     ],
     "example": "The movie cost $10 million, so it needs big ticket sales to recoup the money.",
     "exampleVi": "Bộ phim tốn 10 triệu đô la nên cần bán thật nhiều vé để thu hồi vốn.",
-    "imageUrl": "/images/u5-recoup.jpeg"
+    "imageUrl": "/images/u5-recoup.webp"
   },
   {
     "id": "u5-blatant",
@@ -2647,7 +2647,7 @@
     ],
     "example": "Copying your friend's paper right in front of the teacher is a blatant cheat.",
     "exampleVi": "Chép bài của bạn ngay trước mặt giáo viên là hành vi gian lận trắng trợn.",
-    "imageUrl": "/images/u5-blatant.jpeg"
+    "imageUrl": "/images/u5-blatant.webp"
   },
   {
     "id": "u5-ground",
@@ -2664,7 +2664,7 @@
     ],
     "example": "Our company has strong ground in tech because we trained for years.",
     "exampleVi": "Công ty chúng tôi có nền tảng vững chắc về công nghệ nhờ đã đào tạo suốt nhiều năm.",
-    "imageUrl": "/images/u5-ground.jpeg"
+    "imageUrl": "/images/u5-ground.webp"
   },
   {
     "id": "u5-backbencher",
@@ -2681,7 +2681,7 @@
     ],
     "example": "A backbencher sits in the back rows of parliament, not as a top minister.",
     "exampleVi": "Một nghị sĩ hàng ghế sau ngồi ở các hàng sau trong quốc hội, không phải là bộ trưởng cấp cao.",
-    "imageUrl": "/images/u5-backbencher.jpeg"
+    "imageUrl": "/images/u5-backbencher.webp"
   },
   {
     "id": "u5-backdown",
@@ -2698,7 +2698,7 @@
     ],
     "example": "After the angry protests, the store made a backdown and lowered prices.",
     "exampleVi": "Sau các cuộc phản đối gay gắt, cửa hàng đã nhượng bộ và giảm giá.",
-    "imageUrl": "/images/u5-backdown.jpeg"
+    "imageUrl": "/images/u5-backdown.webp"
   },
   {
     "id": "u5-backflip",
@@ -2715,7 +2715,7 @@
     ],
     "example": "Yesterday he said yes, today he says no—that is a complete backflip.",
     "exampleVi": "Hôm qua anh ấy nói có, hôm nay lại nói không—đó là một cú quay xe hoàn toàn.",
-    "imageUrl": "/images/u5-backflip.jpeg"
+    "imageUrl": "/images/u5-backflip.webp"
   },
   {
     "id": "u5-backpacker",
@@ -2732,7 +2732,7 @@
     ],
     "example": "A backpacker travels cheaply around the world carrying only a big bag.",
     "exampleVi": "Một khách du lịch ba lô đi khắp thế giới với chi phí rẻ và chỉ mang theo một chiếc túi lớn.",
-    "imageUrl": "/images/u5-backpacker.jpeg"
+    "imageUrl": "/images/u5-backpacker.webp"
   },
   {
     "id": "u5-backtrack",
@@ -2749,7 +2749,7 @@
     ],
     "example": "Realizing they took the wrong trail, the hikers had to backtrack.",
     "exampleVi": "Nhận ra mình đi nhầm đường mòn, những người đi bộ đường dài đành phải quay lại lối cũ.",
-    "imageUrl": "/images/u5-backtrack.jpeg"
+    "imageUrl": "/images/u5-backtrack.webp"
   },
   {
     "id": "u5-bundle",
@@ -2766,7 +2766,7 @@
     ],
     "example": "Buying internet and TV together in one bundle saves money.",
     "exampleVi": "Mua gói gộp cả internet và truyền hình cùng lúc giúp tiết kiệm tiền.",
-    "imageUrl": "/images/u5-bundle.jpeg"
+    "imageUrl": "/images/u5-bundle.webp"
   },
   {
     "id": "u5-commission",
@@ -2782,7 +2782,7 @@
     ],
     "example": "For every car he sells, the salesman gets a 5% commission.",
     "exampleVi": "Với mỗi chiếc xe bán được, nhân viên bán hàng nhận được 5% tiền hoa hồng.",
-    "imageUrl": "/images/u5-commission.jpeg"
+    "imageUrl": "/images/u5-commission.webp"
   },
   {
     "id": "u5-compromise",
@@ -2799,7 +2799,7 @@
     ],
     "example": "You want pizza and I want sushi, so we compromise and get tacos.",
     "exampleVi": "Bạn muốn ăn pizza còn tôi muốn ăn sushi, nên chúng ta thỏa hiệp chọn ăn tacos.",
-    "imageUrl": "/images/u5-compromise.jpeg"
+    "imageUrl": "/images/u5-compromise.webp"
   },
   {
     "id": "u5-enact",
@@ -2816,7 +2816,7 @@
     ],
     "example": "The city will enact a new law banning plastic bags next month.",
     "exampleVi": "Thành phố sẽ ban hành một đạo luật mới cấm túi ni-lông vào tháng tới.",
-    "imageUrl": "/images/u5-enact.jpeg"
+    "imageUrl": "/images/u5-enact.webp"
   },
   {
     "id": "u5-lobby",
@@ -2833,7 +2833,7 @@
     ],
     "example": "Guests wait in the hotel lobby; groups also lobby leaders to change laws.",
     "exampleVi": "Khách đợi ở sảnh khách sạn; các nhóm cũng vận động hành lang để lãnh đạo thay đổi luật.",
-    "imageUrl": "/images/u5-lobby.jpeg"
+    "imageUrl": "/images/u5-lobby.webp"
   },
   {
     "id": "u5-offset",
@@ -2850,7 +2850,7 @@
     ],
     "example": "Planting 10 trees helps offset the pollution from one long flight.",
     "exampleVi": "Trồng 10 cây xanh giúp bù đắp lượng khí thải từ một chuyến bay dài.",
-    "imageUrl": "/images/u5-offset.jpeg"
+    "imageUrl": "/images/u5-offset.webp"
   },
   {
     "id": "u5-superannuation",
@@ -2867,7 +2867,7 @@
     ],
     "example": "Workers save money in a superannuation fund so they can live well after retiring.",
     "exampleVi": "Người lao động tiết kiệm tiền trong quỹ hưu bổng để sống tốt sau khi nghỉ hưu.",
-    "imageUrl": "/images/u5-superannuation.jpeg"
+    "imageUrl": "/images/u5-superannuation.webp"
   },
   {
     "id": "u5-threshold",
@@ -2884,7 +2884,7 @@
     ],
     "example": "If you earn above the tax threshold, you must start paying income tax.",
     "exampleVi": "Nếu thu nhập của bạn vượt quá ngưỡng chịu thuế, bạn phải bắt đầu đóng thuế thu nhập.",
-    "imageUrl": "/images/u5-threshold.jpeg"
+    "imageUrl": "/images/u5-threshold.webp"
   },
   {
     "id": "u6-edge",
@@ -2901,7 +2901,7 @@
     ],
     "example": "Fast delivery gives Amazon a big edge over small local shops.",
     "exampleVi": "Giao hàng nhanh mang lại cho Amazon một lợi thế lớn so với các cửa hàng nhỏ ở địa phương.",
-    "imageUrl": "/images/u6-edge.jpeg"
+    "imageUrl": "/images/u6-edge.webp"
   },
   {
     "id": "u6-embedded",
@@ -2918,7 +2918,7 @@
     ],
     "example": "A tiny GPS chip is embedded inside the smartwatch.",
     "exampleVi": "Một con chip GPS nhỏ xíu được tích hợp sẵn bên trong chiếc đồng hồ thông minh.",
-    "imageUrl": "/images/u6-embedded.jpeg"
+    "imageUrl": "/images/u6-embedded.webp"
   },
   {
     "id": "u6-untapped",
@@ -2935,7 +2935,7 @@
     ],
     "example": "Solar power in the desert is an untapped energy source waiting to be used.",
     "exampleVi": "Năng lượng mặt trời ở sa mạc là nguồn năng lượng chưa khai thác đang chờ được sử dụng.",
-    "imageUrl": "/images/u6-untapped.jpeg"
+    "imageUrl": "/images/u6-untapped.webp"
   },
   {
     "id": "u6-norms",
@@ -2952,7 +2952,7 @@
     ],
     "example": "Saying 'please' and 'thank you' are polite social norms.",
     "exampleVi": "Nói 'làm ơn' và 'cảm ơn' là những chuẩn mực xã hội lịch sự.",
-    "imageUrl": "/images/u6-norms.jpeg"
+    "imageUrl": "/images/u6-norms.webp"
   },
   {
     "id": "u6-cater",
@@ -2969,7 +2969,7 @@
     ],
     "example": "Our pizza shop can cater food for your birthday party.",
     "exampleVi": "Tiệm pizza của chúng tôi có thể cung cấp đồ ăn cho bữa tiệc sinh nhật của bạn.",
-    "imageUrl": "/images/u6-cater.jpeg"
+    "imageUrl": "/images/u6-cater.webp"
   },
   {
     "id": "u6-seasoned",
@@ -2986,7 +2986,7 @@
     ],
     "example": "A seasoned chef has cooked for 20 years and knows every trick.",
     "exampleVi": "Một đầu bếp dày dặn kinh nghiệm đã nấu ăn 20 năm và biết mọi bí quyết.",
-    "imageUrl": "/images/u6-seasoned.jpeg"
+    "imageUrl": "/images/u6-seasoned.webp"
   },
   {
     "id": "u6-insight",
@@ -3003,7 +3003,7 @@
     ],
     "example": "Talking to customers gave us a great insight into why they loved the app.",
     "exampleVi": "Trò chuyện với khách hàng giúp chúng tôi có cái nhìn sâu sắc về lý do họ yêu thích ứng dụng.",
-    "imageUrl": "/images/u6-insight.jpeg"
+    "imageUrl": "/images/u6-insight.webp"
   },
   {
     "id": "u6-agile",
@@ -3020,7 +3020,7 @@
     ],
     "example": "An agile team changes plans quickly when customers ask for something new.",
     "exampleVi": "Một đội ngũ linh hoạt sẽ thay đổi kế hoạch nhanh chóng khi khách hàng yêu cầu điều mới.",
-    "imageUrl": "/images/u6-agile.jpeg"
+    "imageUrl": "/images/u6-agile.webp"
   },
   {
     "id": "u6-align",
@@ -3037,7 +3037,7 @@
     ],
     "example": "We align our desks in a straight row and align our goals for the year.",
     "exampleVi": "Chúng tôi xếp bàn làm việc thành hàng thẳng và thống nhất mục tiêu cho cả năm.",
-    "imageUrl": "/images/u6-align.jpeg"
+    "imageUrl": "/images/u6-align.webp"
   },
   {
     "id": "u6-barista",
@@ -3054,7 +3054,7 @@
     ],
     "example": "The friendly barista drew a heart on top of my morning latte.",
     "exampleVi": "Nhân viên pha chế thân thiện đã vẽ một hình trái tim lên ly latte buổi sáng của tôi.",
-    "imageUrl": "/images/u6-barista.jpeg"
+    "imageUrl": "/images/u6-barista.webp"
   },
   {
     "id": "u6-capture",
@@ -3071,7 +3071,7 @@
     ],
     "example": "A funny ad can capture everyone's attention in three seconds.",
     "exampleVi": "Một quảng cáo hài hước có thể thu hút sự chú ý của mọi người chỉ trong ba giây.",
-    "imageUrl": "/images/u6-capture.jpeg"
+    "imageUrl": "/images/u6-capture.webp"
   },
   {
     "id": "u6-complement",
@@ -3088,7 +3088,7 @@
     ],
     "example": "Warm fries and cold ketchup complement each other perfectly.",
     "exampleVi": "Khoai tây chiên nóng và tương cà lạnh bổ trợ cho nhau một cách hoàn hảo.",
-    "imageUrl": "/images/u6-complement.jpeg"
+    "imageUrl": "/images/u6-complement.webp"
   },
   {
     "id": "u6-cross-promotion",
@@ -3105,7 +3105,7 @@
     ],
     "example": "McDonald's putting Disney toys in Happy Meals is a smart cross-promotion.",
     "exampleVi": "Việc McDonald's tặng đồ chơi Disney trong phần ăn Happy Meal là một màn quảng cáo chéo thông minh.",
-    "imageUrl": "/images/u6-cross-promotion.jpeg"
+    "imageUrl": "/images/u6-cross-promotion.webp"
   },
   {
     "id": "u6-exposure",
@@ -3122,7 +3122,7 @@
     ],
     "example": "A viral TikTok video gives a small bakery huge free exposure.",
     "exampleVi": "Một video TikTok lan truyền mang lại cho tiệm bánh nhỏ độ phủ sóng miễn phí khổng lồ.",
-    "imageUrl": "/images/u6-exposure.jpeg"
+    "imageUrl": "/images/u6-exposure.webp"
   },
   {
     "id": "u6-outstanding",
@@ -3139,7 +3139,7 @@
     ],
     "example": "Her singing was so outstanding that everyone stood up and clapped.",
     "exampleVi": "Giọng hát của cô ấy nổi bật đến mức mọi người đều đứng dậy vỗ tay.",
-    "imageUrl": "/images/u6-outstanding.jpeg"
+    "imageUrl": "/images/u6-outstanding.webp"
   },
   {
     "id": "u6-venture",
@@ -3156,7 +3156,7 @@
     ],
     "example": "Opening a new ice cream truck is an exciting business venture.",
     "exampleVi": "Mở một chiếc xe bán kem mới là một dự án kinh doanh mạo hiểm đầy thú vị.",
-    "imageUrl": "/images/u6-venture.jpeg"
+    "imageUrl": "/images/u6-venture.webp"
   },
   {
     "id": "u6-turnover",
@@ -3173,7 +3173,7 @@
     ],
     "example": "Our small cafe had a high turnover of $50,000 last month.",
     "exampleVi": "Quán cà phê nhỏ của chúng tôi đạt doanh thu cao tới 50.000 đô la vào tháng trước.",
-    "imageUrl": "/images/u6-turnover.jpeg"
+    "imageUrl": "/images/u6-turnover.webp"
   },
   {
     "id": "u6-deregulate",
@@ -3190,7 +3190,7 @@
     ],
     "example": "When governments deregulate airlines, more companies can fly and tickets get cheaper.",
     "exampleVi": "Khi chính phủ bãi bỏ quy định hàng không, nhiều hãng được phép bay hơn và giá vé sẽ rẻ hơn.",
-    "imageUrl": "/images/u6-deregulate.jpeg"
+    "imageUrl": "/images/u6-deregulate.webp"
   },
   {
     "id": "u6-retrain",
@@ -3207,7 +3207,7 @@
     ],
     "example": "Factories retrain workers so they know how to use new robots.",
     "exampleVi": "Các nhà máy đào tạo lại công nhân để họ biết cách sử dụng những con robot mới.",
-    "imageUrl": "/images/u6-retrain.jpeg"
+    "imageUrl": "/images/u6-retrain.webp"
   },
   {
     "id": "u6-downsize",
@@ -3224,7 +3224,7 @@
     ],
     "example": "When sales dropped, the company had to downsize from 500 workers to 300.",
     "exampleVi": "Khi doanh số giảm, công ty phải thu hẹp quy mô từ 500 xuống còn 300 nhân viên.",
-    "imageUrl": "/images/u6-downsize.jpeg"
+    "imageUrl": "/images/u6-downsize.webp"
   },
   {
     "id": "u6-restructure",
@@ -3241,7 +3241,7 @@
     ],
     "example": "The team had to restructure its departments to work faster.",
     "exampleVi": "Nhóm đã phải tái cơ cấu các phòng ban để làm việc nhanh hơn.",
-    "imageUrl": "/images/u6-restructure.jpeg"
+    "imageUrl": "/images/u6-restructure.webp"
   },
   {
     "id": "u6-undervalue",
@@ -3258,7 +3258,7 @@
     ],
     "example": "Never undervalue your own skills; you are worth more than you think.",
     "exampleVi": "Đừng bao giờ đánh giá thấp kỹ năng của bản thân; bạn có giá trị hơn bạn nghĩ đấy.",
-    "imageUrl": "/images/u6-undervalue.jpeg"
+    "imageUrl": "/images/u6-undervalue.webp"
   },
   {
     "id": "u6-substitute",
@@ -3274,6 +3274,6 @@
     ],
     "example": "If we run out of butter, we can substitute olive oil in the pan.",
     "exampleVi": "Nếu hết bơ, chúng ta có thể dùng dầu ô liu thay thế vào chảo.",
-    "imageUrl": "/images/u6-substitute.jpeg"
+    "imageUrl": "/images/u6-substitute.webp"
   }
 ]
