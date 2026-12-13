@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { GraduationCap, BookOpen, Settings, Volume2 } from 'lucide-react';
+import { GraduationCap, BookOpen, Settings, Volume2, PenTool } from 'lucide-react';
 import { INITIAL_VOCABULARY } from './data/vocabulary';
 import { DEFAULT_N8N_WEBHOOK } from './utils/n8nSync';
 import QuizView from './components/QuizView';
 import StudyView from './components/StudyView';
+import WritingView from './components/WritingView';
 import SettingsImportModal from './components/SettingsImportModal';
 
 const STORAGE_VOCAB_KEY = 'hoctienganhcungq_vocab_v3';
@@ -94,6 +95,7 @@ export default function App() {
   const tabs = [
     { id: 'quiz', label: 'Làm bài thi', shortLabel: 'Bài thi', icon: GraduationCap },
     { id: 'study', label: `Thư viện (${vocabulary.length})`, shortLabel: 'Thư viện', icon: BookOpen },
+    { id: 'writing', label: 'Writing (2đ)', shortLabel: 'Writing', icon: PenTool },
     { id: 'settings', label: 'Excel & Cài đặt', shortLabel: 'Cài đặt', icon: Settings }
   ];
 
@@ -209,6 +211,10 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'writing' && (
+          <WritingView voiceSettings={voiceSettings} />
+        )}
+
         {activeTab === 'settings' && (
           <SettingsImportModal
             vocabCount={vocabulary.length}
@@ -225,7 +231,7 @@ export default function App() {
 
       {/* Mobile Bottom Navigation Bar */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#005F69]/15 bg-white/95 backdrop-blur-md md:hidden safe-pb">
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
