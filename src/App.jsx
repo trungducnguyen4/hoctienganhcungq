@@ -103,27 +103,32 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-8">
+    <div className="min-h-screen bg-[#F5F9FA] text-slate-900 pb-20 md:pb-8">
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#005F69]/15 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3">
           {/* Brand */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#005F69] text-white shadow-sm ring-2 ring-[#F26F33]/30">
               <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
             <div className="min-w-0">
-              <div className="truncate text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
-                Học Tiếng Anh Cùng Q
+              <div className="flex items-center gap-1.5">
+                <span className="truncate text-sm sm:text-base font-extrabold tracking-tight text-[#005F69]">
+                  Học Tiếng Anh Cùng Q
+                </span>
+                <span className="rounded-md bg-[#F26F33] px-1.5 py-0.5 text-[10px] font-extrabold text-white tracking-wide">
+                  UEH
+                </span>
               </div>
               <div className="truncate text-[11px] font-medium text-slate-500">
-                {vocabulary.length} từ • Hình ảnh • Phát âm
+                COB2 • {vocabulary.length} từ • Hình ảnh • Phát âm
               </div>
             </div>
           </div>
 
           {/* Desktop Navigation Tabs */}
-          <nav className="hidden md:flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+          <nav className="hidden md:flex items-center gap-1 rounded-xl bg-[#E6F4F5] p-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -134,8 +139,8 @@ export default function App() {
                   onClick={() => handleSwitchTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                     active
-                      ? 'bg-white text-indigo-700 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#005F69] text-white shadow-sm'
+                      : 'text-[#004952]/75 hover:text-[#005F69]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -219,7 +224,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden safe-pb">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#005F69]/15 bg-white/95 backdrop-blur-md md:hidden safe-pb">
         <div className="grid grid-cols-3">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -230,12 +235,12 @@ export default function App() {
                 type="button"
                 onClick={() => handleSwitchTab(tab.id)}
                 className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold transition cursor-pointer ${
-                  active ? 'text-indigo-600' : 'text-slate-500'
+                  active ? 'text-[#005F69]' : 'text-slate-500'
                 }`}
               >
                 <div
                   className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
-                    active ? 'bg-indigo-100 text-indigo-700' : ''
+                    active ? 'bg-[#E6F4F5] text-[#005F69]' : ''
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" />

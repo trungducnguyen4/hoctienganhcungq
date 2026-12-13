@@ -90,7 +90,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
               onClick={() => setViewMode('grid')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-white text-indigo-700 shadow-sm'
+                  ? 'bg-[#005F69] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
               title="Xem dạng danh sách"
@@ -106,7 +106,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
               }}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
                 viewMode === 'flashcard'
-                  ? 'bg-white text-indigo-700 shadow-sm'
+                  ? 'bg-[#005F69] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
               title="Học bằng thẻ lật Flashcard"
@@ -124,7 +124,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
             onClick={() => handleSelectUnit('ALL')}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
               selectedUnit === 'ALL'
-                ? 'bg-indigo-600 text-white shadow-sm'
+                ? 'bg-[#005F69] text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -139,7 +139,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                 onClick={() => handleSelectUnit(u)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   selectedUnit === u
-                    ? 'bg-indigo-600 text-white shadow-sm'
+                    ? 'bg-[#005F69] text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -184,7 +184,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                     e.stopPropagation();
                     speakText(activeCard.word, voiceSettings);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#005F69] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#004952] active:scale-95 cursor-pointer"
                 >
                   <Volume2 className="h-4 w-4" />
                   Phát âm
@@ -197,7 +197,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Nghĩa tiếng Việt
                     </div>
-                    <div className="mt-0.5 text-lg font-extrabold text-indigo-700">
+                    <div className="mt-0.5 text-lg font-extrabold text-[#005F69]">
                       {activeCard.meaning}
                     </div>
                     {activeCard.note && (
@@ -209,7 +209,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-indigo-200 bg-indigo-50/50 py-4 text-xs font-bold text-indigo-700">
+                <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-[#005F69]/30 bg-[#E6F4F5]/50 py-4 text-xs font-bold text-[#005F69]">
                   <RotateCw className="h-4 w-4" />
                   Chạm để lật xem nghĩa & câu ví dụ
                 </div>
@@ -228,7 +228,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
               <button
                 type="button"
                 onClick={() => goCard(1)}
-                className="min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-[0.98] cursor-pointer"
+                className="min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#005F69] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#004952] active:scale-[0.98] cursor-pointer"
               >
                 Thẻ tiếp
                 <ChevronRight className="h-5 w-5" />
@@ -266,7 +266,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                       <button
                         type="button"
                         onClick={() => speakText(item.word, voiceSettings)}
-                        className="text-base sm:text-lg font-extrabold text-slate-900 hover:text-indigo-600 cursor-pointer text-left"
+                        className="text-base sm:text-lg font-extrabold text-slate-900 hover:text-[#005F69] cursor-pointer text-left"
                       >
                         {item.word}
                       </button>
@@ -274,7 +274,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                         {item.partOfSpeech}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-sm font-bold text-indigo-700">{item.meaning}</p>
+                    <p className="mt-0.5 text-sm font-bold text-[#005F69]">{item.meaning}</p>
                     {item.note && (
                       <p className="mt-1 text-xs text-slate-500">Ghi chú: {item.note}</p>
                     )}
@@ -283,7 +283,7 @@ export default function StudyView({ vocabulary, imageManifest, voiceSettings }) 
                   <button
                     type="button"
                     onClick={() => speakText(item.word, voiceSettings)}
-                    className="shrink-0 min-h-[40px] inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100 active:scale-95 cursor-pointer"
+                    className="shrink-0 min-h-[40px] inline-flex items-center gap-1 rounded-xl bg-[#E6F4F5] px-3 py-2 text-xs font-bold text-[#005F69] hover:bg-[#d1ecee] active:scale-95 cursor-pointer"
                     title="Phát âm"
                   >
                     <Volume2 className="h-4 w-4" />

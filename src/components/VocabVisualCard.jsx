@@ -80,10 +80,10 @@ export default function VocabVisualCard({
                       e.stopPropagation();
                       speakText(kw, voiceSettings);
                     }}
-                    className="inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-sm transition hover:bg-amber-200 active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-sm transition hover:bg-[#FFF1EA] active:scale-95 cursor-pointer"
                     title={`Bấm để phát âm: ${kw}`}
                   >
-                    <Volume2 className="h-3 w-3 text-indigo-600" />
+                    <Volume2 className="h-3 w-3 text-[#005F69]" />
                     {kw}
                   </button>
                 ))}
@@ -171,7 +171,7 @@ export default function VocabVisualCard({
                 <button
                   type="button"
                   onClick={() => speakText(item.word, voiceSettings)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-500 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F26F33] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#DC5A1F] cursor-pointer"
                 >
                   <Volume2 className="h-4 w-4" />
                   Phát âm

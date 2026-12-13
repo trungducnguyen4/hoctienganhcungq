@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ueh-teal: #005F69;
+  --color-ueh-teal-dark: #004952;
+  --color-ueh-teal-light: #E6F4F5;
+  --color-ueh-orange: #F26F33;
+  --color-ueh-orange-dark: #DC5A1F;
+  --color-ueh-orange-light: #FFF1EA;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -13,19 +22,19 @@
 }
 
 .keyword-highlight {
-  background: linear-gradient(120deg, rgba(254, 240, 138, 0.92) 0%, rgba(253, 224, 71, 0.88) 100%);
-  color: #713f12;
+  background: linear-gradient(120deg, rgba(255, 224, 204, 0.95) 0%, rgba(254, 215, 170, 0.9) 100%);
+  color: #9a3412;
   padding: 0.06rem 0.36rem;
   border-radius: 0.35rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
-  border-bottom: 2px solid #eab308;
+  border-bottom: 2px solid #F26F33;
 }
 
 .keyword-highlight:hover,
 .keyword-highlight:active {
-  background: #fde047;
+  background: #fed7aa;
   transform: translateY(-1px);
 }
 

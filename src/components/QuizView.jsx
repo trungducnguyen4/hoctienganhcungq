@@ -13,7 +13,8 @@ import {
   PenTool,
   Sparkles,
   Loader2,
-  X
+  X,
+  Heart
 } from 'lucide-react';
 import { UNIT_METADATA } from '../data/vocabulary';
 import { speakText } from '../utils/speech';
@@ -230,29 +231,52 @@ export default function QuizView({
   if (!session) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 sm:space-y-6">
-        {/* Hero Banner */}
-        <div className="rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 p-5 sm:p-7 text-white shadow-lg">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Hero Banner — UEH Deep Teal & Coral Orange */}
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#004952] via-[#005F69] to-[#007B88] p-5 sm:p-7 text-white shadow-lg">
+          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#F26F33]/25 blur-2xl" />
+          <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
-                {vocabulary.length} từ vựng có hình ảnh • Unit 1 – 6
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm border border-white/15">
+                <Sparkles className="h-3.5 w-3.5 text-[#F26F33]" />
+                UEH • COB2 • {vocabulary.length} từ vựng có hình ảnh
               </span>
               <h1 className="mt-2.5 text-xl sm:text-3xl font-extrabold tracking-tight">
                 Phòng Thi Tiếng Anh Chuyên Ngành
               </h1>
-              <p className="mt-1 max-w-xl text-xs sm:text-sm text-blue-100 leading-relaxed">
+              <p className="mt-1 max-w-xl text-xs sm:text-sm text-teal-50/90 leading-relaxed">
                 Mỗi câu hỏi kèm hình ảnh minh họa thực tế, câu ví dụ song ngữ nổi bật từ khóa (keyword) và chạm để phát âm chuẩn.
               </p>
             </div>
             <button
               type="button"
               onClick={() => startQuiz()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-indigo-700 shadow-md transition hover:bg-blue-50 active:scale-[0.98] cursor-pointer shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#F26F33] px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#DC5A1F] active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Play className="h-4 w-4 fill-current" />
               Bắt đầu làm bài ({questionCount === 'ALL' ? pool.length : Math.min(questionCount, pool.length)} câu)
             </button>
+          </div>
+        </div>
+
+        {/* Sweet Mascot & Love Note Card */}
+        <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-[#F26F33]/30 bg-gradient-to-r from-[#FFF1EA] via-white to-[#E6F4F5]/70 p-3.5 sm:p-4 shadow-sm">
+          <div className="relative shrink-0">
+            <img
+              src="/images/mascot.webp"
+              alt="Mascot cổ vũ"
+              className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-cover ring-2 ring-[#F26F33] shadow-sm"
+            />
+            <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#F26F33] text-white shadow">
+              <Heart className="h-3.5 w-3.5 fill-current" />
+            </span>
+          </div>
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#F26F33]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#C24B16]">
+              Lời nhắn gửi em
+            </div>
+            <p className="mt-1 text-sm sm:text-base font-bold text-[#004952] leading-snug">
+              "Emm iuuu học giỏi, anh sẽ cố tìm cách cho em học tiếng Anh tốt hơnn"
+            </p>
           </div>
         </div>
 
@@ -269,7 +293,7 @@ export default function QuizView({
                   onClick={() => setSelectedUnit('ALL')}
                   className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-xs font-bold transition active:scale-[0.98] cursor-pointer ${
                     selectedUnit === 'ALL'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600'
+                      ? 'border-[#005F69] bg-[#E6F4F5] text-[#005F69] ring-1 ring-[#005F69]'
                       : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -284,7 +308,7 @@ export default function QuizView({
                       onClick={() => setSelectedUnit(u)}
                       className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-xs font-bold transition active:scale-[0.98] cursor-pointer ${
                         selectedUnit === u
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600'
+                          ? 'border-[#005F69] bg-[#E6F4F5] text-[#005F69] ring-1 ring-[#005F69]'
                           : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -312,7 +336,7 @@ export default function QuizView({
                     onClick={() => setQuestionCount(num)}
                     className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-bold transition active:scale-[0.98] cursor-pointer ${
                       questionCount === num
-                        ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+                        ? 'border-[#005F69] bg-[#005F69] text-white shadow-sm'
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -352,13 +376,13 @@ export default function QuizView({
                     onClick={() => setMode(m.id)}
                     className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition active:scale-[0.99] cursor-pointer ${
                       active
-                        ? 'border-indigo-600 bg-indigo-50/75 ring-1 ring-indigo-600'
+                        ? 'border-[#005F69] bg-[#E6F4F5]/75 ring-1 ring-[#005F69]'
                         : 'border-slate-200 hover:bg-slate-50'
                     }`}
                   >
                     <div
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                        active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+                        active ? 'bg-[#005F69] text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -386,15 +410,25 @@ export default function QuizView({
 
     return (
       <div className="mx-auto max-w-3xl space-y-5">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
-            <Trophy className="h-9 w-9" />
+        <div className="rounded-3xl border border-[#005F69]/15 bg-white p-6 sm:p-8 text-center shadow-sm">
+          <div className="mx-auto relative inline-block">
+            <img
+              src="/images/mascot.webp"
+              alt="Mascot chúc mừng"
+              className="h-24 w-24 rounded-3xl object-cover ring-4 ring-[#F26F33]/40 shadow-md"
+            />
+            <div className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#005F69] text-amber-300 shadow">
+              <Trophy className="h-5 w-5" />
+            </div>
           </div>
-          <h2 className="mt-4 text-xl sm:text-2xl font-extrabold text-slate-900">
+          <h2 className="mt-4 text-xl sm:text-2xl font-extrabold text-[#005F69]">
             Hoàn thành bài kiểm tra!
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Bạn trả lời đúng <strong className="text-emerald-600">{correctCount}/{total}</strong> câu ({pct}%)
+          </p>
+          <p className="mx-auto mt-2 max-w-md rounded-xl bg-[#FFF1EA] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#C24B16]">
+            Emm iuuu học giỏi, anh sẽ cố tìm cách cho em học tiếng Anh tốt hơnn 🧡
           </p>
 
           <div className="mx-auto mt-4 h-3 max-w-md overflow-hidden rounded-full bg-slate-100">
@@ -421,7 +455,7 @@ export default function QuizView({
             <button
               type="button"
               onClick={() => startQuiz()}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#005F69] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#004952] active:scale-[0.98] cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               Thi lại bộ mới
@@ -475,7 +509,7 @@ export default function QuizView({
                       <button
                         type="button"
                         onClick={() => speakText(r.item.word, voiceSettings)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-sm font-bold text-white hover:bg-indigo-700 active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#005F69] px-3 py-1.5 text-sm font-bold text-white hover:bg-[#004952] active:scale-95 cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                         {r.item.word}
@@ -511,7 +545,7 @@ export default function QuizView({
       {/* Compact Top Progress Strip */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-white">
+          <span className="rounded-lg bg-[#005F69] px-2.5 py-1 text-white">
             {currentIndex + 1}/{session.questions.length}
           </span>
           <span className="rounded-lg bg-emerald-100 px-2 py-1 text-emerald-800">
@@ -536,7 +570,7 @@ export default function QuizView({
 
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-[#005F69] to-[#F26F33] transition-all duration-300"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -566,14 +600,14 @@ export default function QuizView({
                 <span className="text-xl sm:text-2xl font-extrabold text-slate-900">
                   {item.word}
                 </span>
-                <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                <span className="rounded-md bg-[#E6F4F5] px-2 py-0.5 text-[11px] font-semibold text-[#005F69]">
                   {item.partOfSpeech}
                 </span>
               </div>
             )}
 
             {(qType === 'vi-en' || qType === 'fill') && (
-              <div className="mt-1 text-lg sm:text-xl font-extrabold text-indigo-700">
+              <div className="mt-1 text-lg sm:text-xl font-extrabold text-[#005F69]">
                 {item.meaning}
               </div>
             )}
@@ -598,7 +632,7 @@ export default function QuizView({
               type="button"
               onClick={() => speakText(item.word, voiceSettings)}
               disabled={qType === 'vi-en' && !isSubmitted}
-              className="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95 disabled:opacity-40 cursor-pointer"
+              className="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#005F69] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#004952] active:scale-95 disabled:opacity-40 cursor-pointer"
               title="Phát âm từ vựng"
             >
               <Volume2 className="h-4 w-4" />
@@ -642,7 +676,7 @@ export default function QuizView({
               {!isSubmitted && (
                 <button
                   type="submit"
-                  className="min-h-[50px] rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white hover:bg-indigo-700 active:scale-[0.98] cursor-pointer"
+                  className="min-h-[50px] rounded-xl bg-[#005F69] px-6 py-3 text-sm font-bold text-white hover:bg-[#004952] active:scale-[0.98] cursor-pointer"
                 >
                   Kiểm tra
                 </button>
@@ -680,7 +714,7 @@ export default function QuizView({
               const isSelected = selectedAnswer === opt.id;
 
               let btnClass =
-                'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40 active:scale-[0.98]';
+                'border-slate-200 bg-white text-slate-800 hover:border-[#005F69] hover:bg-[#E6F4F5]/45 active:scale-[0.98]';
               if (isSubmitted) {
                 if (isCorrectOpt) {
                   btnClass =
@@ -724,7 +758,7 @@ export default function QuizView({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#005F69] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#004952] active:scale-95 cursor-pointer"
             >
               {currentIndex + 1 === session.questions.length ? 'Xem kết quả' : 'Câu tiếp theo'}
               <ArrowRight className="h-4 w-4" />
@@ -739,7 +773,7 @@ export default function QuizView({
           <button
             type="button"
             onClick={handleNext}
-            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3 text-sm font-extrabold text-white shadow-sm active:scale-[0.98] cursor-pointer"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#005F69] px-6 py-3 text-sm font-extrabold text-white shadow-sm active:scale-[0.98] cursor-pointer"
           >
             {currentIndex + 1 === session.questions.length ? 'Xem kết quả bài thi' : 'Câu tiếp theo'}
             <ArrowRight className="h-4 w-4" />
