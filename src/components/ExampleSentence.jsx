@@ -8,9 +8,9 @@ function escapeRegex(str) {
 
 /**
  * Renders an example sentence with:
- * - Highlighted keywords (clicking a keyword pronounces it!)
+ * - Highlighted keywords (tap/click any keyword to pronounce it!)
  * - Optional masking of the target word during active quiz questions
- * - Full-sentence click-to-pronounce button
+ * - Full-sentence click-to-pronounce button (mobile touch-friendly)
  */
 export default function ExampleSentence({
   item,
@@ -36,7 +36,7 @@ export default function ExampleSentence({
         const isTarget = lower === target.toLowerCase();
         const isKeyword = allKeywords.some((k) => k.toLowerCase() === lower);
         if (isTarget && maskTargetWord) {
-          return { text: '__________', type: 'masked', original: chunk };
+          return { text: '________', type: 'masked', original: chunk };
         }
         if (isKeyword) {
           return { text: chunk, type: 'keyword', isTarget };
@@ -50,55 +50,56 @@ export default function ExampleSentence({
     : sentence;
 
   return (
-    <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1.5">
-          <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
-            Câu ví dụ (Bấm vào từ khóa màu vàng để nghe phát âm)
-          </div>
-          <p className="text-base leading-relaxed text-slate-800">
-            {parts.map((part, i) => {
-              if (part.type === 'masked') {
-                return (
-                  <span
-                    key={i}
-                    className="mx-1 inline-block rounded-md border-b-2 border-indigo-500 bg-indigo-100 px-3 py-0.5 font-mono font-bold text-indigo-700"
-                  >
-                    ________
-                  </span>
-                );
-              }
-              if (part.type === 'keyword') {
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => speakText(part.text, voiceSettings)}
-                    className="keyword-highlight mx-0.5 inline"
-                    title={`Bấm để phát âm: ${part.text}`}
-                  >
-                    {part.text}
-                  </button>
-                );
-              }
-              return <React.Fragment key={i}>{part.text}</React.Fragment>;
-            })}
-          </p>
-          {showTranslation && item.exampleVi && (
-            <p className="text-sm italic text-slate-600">{item.exampleVi}</p>
-          )}
-        </div>
-
+    <div className="rounded-2xl border border-amber-200/80 bg-amber-50/75 p-3.5 sm:p-4">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+          Câu ví dụ • Chạm từ vàng để nghe
+        </span>
         <button
           type="button"
           onClick={() => speakText(spokenSentence, voiceSettings)}
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-amber-600 active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-amber-600 active:scale-95 cursor-pointer"
           title="Nghe phát âm cả câu ví dụ"
         >
-          <Volume2 className="h-4 w-4" />
+          <Volume2 className="h-3.5 w-3.5" />
           Đọc câu
         </button>
       </div>
+
+      <p className="text-[15px] sm:text-base leading-relaxed text-slate-800">
+        {parts.map((part, i) => {
+          if (part.type === 'masked') {
+            return (
+              <span
+                key={i}
+                className="mx-1 inline-block rounded-md border-b-2 border-indigo-500 bg-indigo-100 px-2.5 py-0.5 font-mono text-sm font-bold text-indigo-700"
+              >
+                ________
+              </span>
+            );
+          }
+          if (part.type === 'keyword') {
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => speakText(part.text, voiceSettings)}
+                className="keyword-highlight mx-0.5 inline"
+                title={`Bấm để phát âm: ${part.text}`}
+              >
+                {part.text}
+              </button>
+            );
+          }
+          return <React.Fragment key={i}>{part.text}</React.Fragment>;
+        })}
+      </p>
+
+      {showTranslation && item.exampleVi && (
+        <p className="mt-2 border-t border-amber-200/60 pt-2 text-[13px] sm:text-sm italic leading-relaxed text-slate-600">
+          {item.exampleVi}
+        </p>
+      )}
     </div>
   );
 }

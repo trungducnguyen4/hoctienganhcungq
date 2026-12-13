@@ -1,19 +1,13 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { GraduationCap, BookOpen, Settings, Volume2 } from 'lucide-react';
 import { INITIAL_VOCABULARY } from './data/vocabulary';
-import {
-  DEFAULT_N8N_WEBHOOK,
-  DEFAULT_BRIDGE_URL,
-  triggerGeminiImageGeneration,
-  fetchGenerationProgress
-} from './utils/n8nSync';
+import { DEFAULT_N8N_WEBHOOK } from './utils/n8nSync';
 import QuizView from './components/QuizView';
 import StudyView from './components/StudyView';
 import SettingsImportModal from './components/SettingsImportModal';
 
-const STORAGE_VOCAB_KEY = 'hoctienganhcungq_vocab_v1';
+const STORAGE_VOCAB_KEY = 'hoctienganhcungq_vocab_v2';
 const STORAGE_N8N_KEY = 'hoctienganhcungq_n8n_url';
-const STORAGE_BRIDGE_KEY = 'hoctienganhcungq_bridge_url';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('quiz');
@@ -33,12 +27,13 @@ export default function App() {
   const [n8nWebhookUrl, setN8nWebhookUrl] = useState(
     () => localStorage.getItem(STORAGE_N8N_KEY) || DEFAULT_N8N_WEBHOOK
   );
-  const [bridgeUrl, setBridgeUrl] = useState(
-    () => localStorage.getItem(STORAGE_BRIDGE_KEY) || DEFAULT_BRIDGE_URL
-  );
-  const [imageManifest, setImageManifest] = useState({});
-  const [generatingId, setGeneratingId] = useState(null);
-  const [generationProgress, setGenerationProgress] = useState(null);
+  const [imageManifest, setImageManifest] = useState(() => {
+    const map = {};
+    for (const item of INITIAL_VOCABULARY) {
+      if (item.imageUrl) map[item.id] = item.imageUrl;
+    }
+    return map;
+  });
   const [toast, setToast] = useState(null);
 
   const [voiceSettings, setVoiceSettings] = useState({
@@ -46,122 +41,97 @@ export default function App() {
     rate: 0.95
   });
 
-  const showToast = (message, type = 'info') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 4000);
+  const showToast = (message) => {
+    setToast(message);
+    setTimeout(() => setToast(null), 3500);
   };
-
-  const loadManifest = useCallback(async () => {
-    try {
-      const res = await fetch(`/images/manifest.json?t=${Date.now()}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.images) {
-        setImageManifest(data.images);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  useEffect(() => {
-    loadManifest();
-  }, [loadManifest]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_N8N_KEY, n8nWebhookUrl);
   }, [n8nWebhookUrl]);
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_BRIDGE_KEY, bridgeUrl);
-  }, [bridgeUrl]);
+  const imageCount = useMemo(
+    () => vocabulary.filter((item) => Boolean(item.imageUrl || imageManifest[item.id])).length,
+    [vocabulary, imageManifest]
+  );
 
   const handleImportedVocab = (items) => {
     setVocabulary(items);
-    localStorage.setItem(STORAGE_VOCAB_KEY, JSON.stringify(items));
-    showToast(`Đã nạp ${items.length} từ vựng từ file Excel!`, 'success');
+    const nextManifest = { ...imageManifest };
+    for (const it of items) {
+      if (it.imageUrl) nextManifest[it.id] = it.imageUrl;
+    }
+    setImageManifest(nextManifest);
+
+    try {
+      // Only cache text metadata if embedded data URLs exceed localStorage quota
+      localStorage.setItem(STORAGE_VOCAB_KEY, JSON.stringify(items));
+    } catch {
+      const light = items.map((it) => ({
+        ...it,
+        imageUrl: it.imageUrl?.startsWith('data:') ? null : it.imageUrl
+      }));
+      try {
+        localStorage.setItem(STORAGE_VOCAB_KEY, JSON.stringify(light));
+      } catch {
+        // ignore quota errors
+      }
+    }
+    showToast(`Đã nạp ${items.length} từ vựng từ file Excel!`);
   };
 
   const handleResetDefault = () => {
     setVocabulary(INITIAL_VOCABULARY);
+    const map = {};
+    for (const item of INITIAL_VOCABULARY) {
+      if (item.imageUrl) map[item.id] = item.imageUrl;
+    }
+    setImageManifest(map);
     localStorage.removeItem(STORAGE_VOCAB_KEY);
-    showToast(`Đã khôi phục ${INITIAL_VOCABULARY.length} từ vựng mặc định.`, 'info');
+    showToast(`Đã khôi phục ${INITIAL_VOCABULARY.length} từ vựng kèm hình ảnh mặc định.`);
   };
 
-  const handleGenerateImage = async (item) => {
-    setGeneratingId(item.id);
-    setGenerationProgress({
-      step: 1,
-      totalSteps: 5,
-      label: 'Đang kết nối Gemini Browser Bridge...',
-      detail: `Chuẩn bị tạo ảnh theo câu ví dụ cho "${item.word}"`,
-      elapsedSec: 0
-    });
+  const tabs = [
+    { id: 'quiz', label: 'Làm bài thi', shortLabel: 'Bài thi', icon: GraduationCap },
+    { id: 'study', label: `Thư viện (${vocabulary.length})`, shortLabel: 'Thư viện', icon: BookOpen },
+    { id: 'settings', label: 'Excel & Cài đặt', shortLabel: 'Cài đặt', icon: Settings }
+  ];
 
-    const pollTimer = setInterval(async () => {
-      const prog = await fetchGenerationProgress(bridgeUrl);
-      if (prog && prog.step) {
-        setGenerationProgress(prog);
-      }
-    }, 1000);
-
-    try {
-      const res = await triggerGeminiImageGeneration(bridgeUrl, item);
-      const displaySrc = res?.imageDataUrl || res?.localBridgeUrl || (res?.imageUrl ? `${res.imageUrl}?t=${Date.now()}` : null);
-      if (displaySrc) {
-        setImageManifest((prev) => ({
-          ...prev,
-          [item.id]: displaySrc
-        }));
-        const pubMsg = res?.publishInfo?.pushed
-          ? ` Public URL: ${res.publicUrl}`
-          : '';
-        showToast(`Đã tạo ảnh Gemini cho "${item.word}"!${pubMsg}`, 'success');
-      }
-    } catch (err) {
-      showToast(
-        `Lỗi tạo ảnh Gemini: ${err.message}`,
-        'error'
-      );
-    } finally {
-      clearInterval(pollTimer);
-      setGeneratingId(null);
-      setGenerationProgress(null);
-    }
+  const handleSwitchTab = (tabId) => {
+    setActiveTab(tabId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-              <GraduationCap className="h-6 w-6" />
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-8">
+      {/* Sticky Top Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3">
+          {/* Brand */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+              <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div>
-              <div className="text-base font-extrabold tracking-tight text-slate-900">
+            <div className="min-w-0">
+              <div className="truncate text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
                 Học Tiếng Anh Cùng Q
               </div>
-              <div className="text-[11px] font-medium text-slate-500">
-                Thi Trắc Nghiệm • Hình Ảnh Gemini • Phát Âm • n8n
+              <div className="truncate text-[11px] font-medium text-slate-500">
+                {vocabulary.length} từ • Hình ảnh • Phát âm
               </div>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
-            {[
-              { id: 'quiz', label: 'Làm bài thi', icon: GraduationCap },
-              { id: 'study', label: `Thư viện (${vocabulary.length})`, icon: BookOpen },
-              { id: 'settings', label: 'Excel & n8n', icon: Settings }
-            ].map((tab) => {
+          {/* Desktop Navigation Tabs */}
+          <nav className="hidden md:flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+            {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSwitchTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                     active
                       ? 'bg-white text-indigo-700 shadow-sm'
@@ -175,52 +145,54 @@ export default function App() {
             })}
           </nav>
 
-          {/* Accent & Speed */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <Volume2 className="h-4 w-4 text-slate-400" />
-            <select
-              value={voiceSettings.lang}
-              onChange={(e) =>
-                setVoiceSettings((prev) => ({ ...prev, lang: e.target.value }))
+          {/* Compact Voice Toggle (works on Mobile AND Desktop!) */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Volume2 className="hidden sm:block h-4 w-4 text-slate-400" />
+            <button
+              type="button"
+              onClick={() =>
+                setVoiceSettings((prev) => ({
+                  ...prev,
+                  lang: prev.lang === 'en-US' ? 'en-GB' : 'en-US'
+                }))
               }
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 active:scale-95 cursor-pointer"
+              title="Đổi giọng Mỹ (US) / Anh (UK)"
             >
-              <option value="en-US">Giọng Mỹ (US)</option>
-              <option value="en-GB">Giọng Anh (UK)</option>
-            </select>
-            <select
-              value={voiceSettings.rate}
-              onChange={(e) =>
-                setVoiceSettings((prev) => ({ ...prev, rate: Number(e.target.value) }))
+              {voiceSettings.lang === 'en-US' ? 'US' : 'UK'}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setVoiceSettings((prev) => ({
+                  ...prev,
+                  rate: prev.rate === 0.75 ? 0.95 : prev.rate === 0.95 ? 1.15 : 0.75
+                }))
               }
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 active:scale-95 cursor-pointer"
+              title="Đổi tốc độ đọc"
             >
-              <option value={0.75}>Chậm (0.75x)</option>
-              <option value={0.95}>Chuẩn (1.0x)</option>
-              <option value={1.15}>Nhanh (1.15x)</option>
-            </select>
+              {voiceSettings.rate === 0.95 ? '1.0x' : `${voiceSettings.rate}x`}
+            </button>
           </div>
         </div>
       </header>
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-md rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg transition bg-slate-900 text-white border-slate-700">
-          {toast.message}
+        <div className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 max-w-md rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg">
+          {toast}
         </div>
       )}
 
       {/* Main Content */}
-      <main className="px-4 py-6 sm:py-8">
+      <main className="px-3.5 py-4 sm:px-4 sm:py-7">
         {activeTab === 'quiz' && (
           <QuizView
             vocabulary={vocabulary}
             imageManifest={imageManifest}
             voiceSettings={voiceSettings}
             n8nWebhookUrl={n8nWebhookUrl}
-            onGenerateImage={handleGenerateImage}
-            generatingId={generatingId}
-            generationProgress={generationProgress}
           />
         )}
 
@@ -229,26 +201,51 @@ export default function App() {
             vocabulary={vocabulary}
             imageManifest={imageManifest}
             voiceSettings={voiceSettings}
-            onGenerateImage={handleGenerateImage}
-            generatingId={generatingId}
-            generationProgress={generationProgress}
           />
         )}
 
         {activeTab === 'settings' && (
           <SettingsImportModal
             vocabCount={vocabulary.length}
-            imageCount={Object.keys(imageManifest).length}
+            imageCount={imageCount}
             n8nWebhookUrl={n8nWebhookUrl}
             setN8nWebhookUrl={setN8nWebhookUrl}
-            bridgeUrl={bridgeUrl}
-            setBridgeUrl={setBridgeUrl}
+            voiceSettings={voiceSettings}
+            setVoiceSettings={setVoiceSettings}
             onImportedVocab={handleImportedVocab}
             onResetDefault={handleResetDefault}
-            onRefreshManifest={loadManifest}
           />
         )}
       </main>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden safe-pb">
+        <div className="grid grid-cols-3">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSwitchTab(tab.id)}
+                className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold transition cursor-pointer ${
+                  active ? 'text-indigo-600' : 'text-slate-500'
+                }`}
+              >
+                <div
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
+                    active ? 'bg-indigo-100 text-indigo-700' : ''
+                  }`}
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                </div>
+                <span>{tab.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

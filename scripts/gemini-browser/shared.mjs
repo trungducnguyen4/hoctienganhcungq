@@ -43,6 +43,25 @@ export function saveManifest(manifest) {
 
 export async function launchClonedChrome() {
   fs.mkdirSync(PROFILE_DIR, { recursive: true });
+
+  // Prefer connecting to the visible Cloned Chrome window on CDP port 9333 if running
+  try {
+    const cdpPort = process.env.CHROME_CDP_PORT || '9333';
+    const check = await fetch(`http://127.0.0.1:${cdpPort}/json/version`, {
+      signal: AbortSignal.timeout(1500)
+    });
+    if (check.ok) {
+      const browser = await chromium.connectOverCDP(`http://127.0.0.1:${cdpPort}`);
+      const existingCtx = browser.contexts()[0];
+      if (existingCtx) {
+        console.log(`[Chrome] Da ket noi vao cua so Cloned Chrome dang hien thi (CDP :${cdpPort})`);
+        return existingCtx;
+      }
+    }
+  } catch {
+    // Fall back to launching persistent context below
+  }
+
   const executablePath = findChromeExecutable();
 
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
@@ -115,12 +134,15 @@ export async function generateImageInGemini(
     });
   };
 
-  report(1, 'Mở trang Gemini', 'Đang tải https://gemini.google.com/app ...');
+  report(1, 'Mở trang Gemini (Chế độ Hình ảnh)', 'Đang tải https://gemini.google.com/app ...');
   await page.goto('https://gemini.google.com/app', { waitUntil: 'domcontentloaded', timeout: 60000 });
 
+  // Wait for prompt input box (supports both chat box & Image Studio "Mô tả hình ảnh của bạn")
   const inputSelectors = [
     'rich-textarea div[contenteditable="true"]',
     'div[role="textbox"][contenteditable="true"]',
+    'textarea[placeholder*="Mô tả"]',
+    'textarea[placeholder*="Describe"]',
     'textarea'
   ];
 
@@ -138,8 +160,26 @@ export async function generateImageInGemini(
 
   if (!inputEl) {
     throw new Error(
-      'Không tìm thấy ô nhập prompt trên Gemini. Có thể bạn chưa đăng nhập Google trên cửa sổ Cloned Chrome.'
+      'Không tìm thấy ô nhập prompt trên Gemini. Hãy đăng nhập tài khoản Gmail Pro trên cửa sổ Cloned Chrome trước.'
     );
+  }
+
+  // Try activating the "Hình ảnh" / "Create image" tool chip if visible (like Gemini Pro Image Studio)
+  try {
+    const imgToolBtn = page
+      .locator(
+        'button:has-text("Hình ảnh"), button:has-text("Tạo hình ảnh"), button:has-text("Create image"), button:has-text("Images")'
+      )
+      .first();
+    if (await imgToolBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
+      const pressed = await imgToolBtn.getAttribute('aria-pressed');
+      if (pressed !== 'true') {
+        await imgToolBtn.click();
+        await page.waitForTimeout(800);
+      }
+    }
+  } catch {
+    // proceed even if already in image mode or chip not present
   }
 
   const beforeImgs = await collectLargeImages(page);

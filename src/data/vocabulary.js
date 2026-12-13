@@ -1,7 +1,6 @@
-import { vocabUnit1to3 } from './vocabUnit1to3';
-import { vocabUnit4to6 } from './vocabUnit4to6';
+import vocabData from './vocabData.json';
 
-export const INITIAL_VOCABULARY = [...vocabUnit1to3, ...vocabUnit4to6];
+export const INITIAL_VOCABULARY = vocabData;
 
 export const UNIT_METADATA = {
   'UNIT 1': {

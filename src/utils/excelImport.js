@@ -1,5 +1,14 @@
 import * as XLSX from 'xlsx';
+import JSZip from 'jszip';
 import { INITIAL_VOCABULARY } from '../data/vocabulary';
+
+const STOPWORDS = new Set([
+  'the', 'and', 'for', 'that', 'with', 'this', 'from', 'into', 'your', 'our', 'are', 'was',
+  'were', 'will', 'can', 'has', 'have', 'had', 'not', 'but', 'all', 'one', 'two', 'more',
+  'when', 'they', 'their', 'them', 'you', 'his', 'her', 'she', 'its', 'how', 'who', 'what',
+  'make', 'makes', 'made', 'using', 'used', 'good', 'very', 'also', 'only', 'just', 'like',
+  'out', 'get', 'gets', 'about', 'after', 'before', 'every', 'each', 'many', 'much', 'most'
+]);
 
 function slugify(str) {
   return String(str || '')
@@ -9,32 +18,113 @@ function slugify(str) {
     .replace(/^-+|-+$/g, '');
 }
 
+function cleanNote(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s === '0' || s === '.' || /vl\s*nghỉ/i.test(s) || /^ngưng$/i.test(s)) return '';
+  return s.replace(/:\s*$/, '');
+}
+
+function extractKeywords(word, exampleEn, note) {
+  const kws = [word];
+  const lowerWord = word.toLowerCase();
+
+  if (note && /^[a-zA-Z0-9\s,./()–-]+$/.test(note)) {
+    const parts = note
+      .split(/[,;/]/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 3 && s.length <= 28 && s.toLowerCase() !== lowerWord);
+    for (const p of parts.slice(0, 2)) {
+      if (!kws.some((k) => k.toLowerCase() === p.toLowerCase())) kws.push(p);
+    }
+  }
+
+  if (exampleEn) {
+    const tokens = exampleEn
+      .replace(/[^a-zA-Z0-9\s'-]/g, ' ')
+      .split(/\s+/)
+      .map((t) => t.replace(/^'+|'+$/g, ''))
+      .filter((t) => t.length >= 4 && !STOPWORDS.has(t.toLowerCase()) && !lowerWord.includes(t.toLowerCase()));
+    for (const tok of tokens) {
+      if (kws.length >= 4) break;
+      if (!kws.some((k) => k.toLowerCase() === tok.toLowerCase())) kws.push(tok.toLowerCase());
+    }
+  }
+
+  return kws.slice(0, 4);
+}
+
 const initialMap = new Map(
   INITIAL_VOCABULARY.map((item) => [item.word.toLowerCase().trim(), item])
 );
 
+async function extractEmbeddedImagesByRow(buffer) {
+  const rowToDataUrl = new Map();
+  try {
+    const zip = await JSZip.loadAsync(buffer);
+    const relsXml = await zip.file('xl/drawings/_rels/drawing1.xml.rels')?.async('string');
+    const drawingXml = await zip.file('xl/drawings/drawing1.xml')?.async('string');
+    if (!relsXml || !drawingXml) return rowToDataUrl;
+
+    const rIdToTarget = new Map();
+    for (const m of relsXml.matchAll(/<Relationship\b[^>]*>/g)) {
+      const tag = m[0];
+      const idMatch = tag.match(/Id="([^"]+)"/);
+      const targetMatch = tag.match(/Target="([^"]+)"/);
+      if (idMatch && targetMatch) {
+        let target = targetMatch[1].replace(/^\/+/, '');
+        if (target.startsWith('../')) target = 'xl/' + target.slice(3);
+        rIdToTarget.set(idMatch[1], target);
+      }
+    }
+
+    const anchorRegex = /<(?:xdr:)?(?:oneCellAnchor|twoCellAnchor)\b[\s\S]*?<\/(?:xdr:)?(?:oneCellAnchor|twoCellAnchor)>/g;
+    for (const m of drawingXml.matchAll(anchorRegex)) {
+      const block = m[0];
+      const rowMatch = block.match(/<(?:xdr:)?from>[\s\S]*?<(?:xdr:)?row>(\d+)<\/(?:xdr:)?row>/);
+      const embedMatch = block.match(/r:embed="([^"]+)"/);
+      if (rowMatch && embedMatch) {
+        const rowIdx = Number(rowMatch[1]);
+        const mediaPath = rIdToTarget.get(embedMatch[1]);
+        const mediaFile = mediaPath ? zip.file(mediaPath) : null;
+        if (mediaFile) {
+          const base64 = await mediaFile.async('base64');
+          const ext = mediaPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+          rowToDataUrl.set(rowIdx, `data:${ext};base64,${base64}`);
+        }
+      }
+    }
+  } catch {
+    // Non-xlsx (e.g. csv/xls) or no embedded drawings
+  }
+  return rowToDataUrl;
+}
+
 /**
- * Parse an uploaded Excel/CSV file matching the user's vocabulary sheet structure:
- * - Header rows like "UNIT 1", "UNIT 2", ...
- * - Col A (0): English term (fallback Col W / index 22)
- * - Col B (1): Vietnamese meaning (fallback Col X / index 23)
- * - Col D (3): Note / keyword hint
+ * Parses an uploaded Excel/CSV file supporting both the updated 7-column layout
+ * (A: EN, B: VI, D: Example VI, E: Example EN, F: Note, G: Embedded Image)
+ * and the older 4-column layout.
  */
 export async function parseVocabularyExcel(file) {
   const buffer = await file.arrayBuffer();
+  const rowImages = file.name.toLowerCase().endsWith('.xlsx')
+    ? await extractEmbeddedImagesByRow(buffer)
+    : new Map();
+
   const workbook = XLSX.read(buffer, { type: 'array' });
-  const sheetName = workbook.SheetNames[0];
-  const sheet = workbook.Sheets[sheetName];
+  const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
 
   let currentUnit = 'UNIT 1';
   const parsed = [];
   const seen = new Set();
 
-  for (const row of rows) {
+  for (let rowIdx = 0; rowIdx < rows.length; rowIdx++) {
+    const row = rows[rowIdx];
     const colA = String(row[0] ?? '').trim();
     const colB = String(row[1] ?? '').trim();
     const colD = String(row[3] ?? '').trim();
+    const colE = String(row[4] ?? '').trim();
+    const colF = String(row[5] ?? '').trim();
     const colW = String(row[22] ?? '').trim();
     const colX = String(row[23] ?? '').trim();
 
@@ -45,7 +135,6 @@ export async function parseVocabularyExcel(file) {
 
     const word = colA || colW;
     const meaning = colB || colX;
-
     if (!word || !meaning) continue;
     if (/^(đúng|sai)\*?$/i.test(word)) continue;
 
@@ -54,39 +143,34 @@ export async function parseVocabularyExcel(file) {
     seen.add(key);
 
     const existing = initialMap.get(word.toLowerCase());
-    if (existing) {
-      parsed.push({
-        ...existing,
-        unit: currentUnit,
-        meaning: meaning || existing.meaning,
-        note: colD && colD !== '0' && colD !== '.' ? colD : existing.note
-      });
-    } else {
-      const unitSlug = currentUnit.toLowerCase().replace(/\s+/g, '');
-      const cleanNote = colD && colD !== '0' && colD !== '.' ? colD : '';
-      const extraKeywords = cleanNote
-        ? cleanNote
-            .split(/[,;/–-]/)
-            .map((s) => s.trim())
-            .filter((s) => s.length > 2 && s.length < 32)
-            .slice(0, 2)
-        : [];
+    const hasNewExampleLayout = Boolean(colE);
+    const example = hasNewExampleLayout
+      ? colE
+      : existing?.example || `Understanding "${word}" is very useful in daily business communication.`;
+    const exampleVi = hasNewExampleLayout
+      ? colD
+      : existing?.exampleVi || `Hiểu rõ "${meaning}" rất hữu ích trong giao tiếp công việc hàng ngày.`;
+    const note = cleanNote(hasNewExampleLayout ? colF : colD) || existing?.note || '';
+    const unitNum = currentUnit.replace(/\D+/g, '') || '1';
+    const id = existing?.id || `u${unitNum}-${slugify(word)}`;
+    const embeddedImg = rowImages.get(rowIdx);
 
-      const exampleText = `In modern business, understanding "${word}" is essential for clear communication and decision-making.`;
-      parsed.push({
-        id: `${unitSlug}-${slugify(word)}`,
-        unit: currentUnit,
-        word,
-        meaning,
-        partOfSpeech: word.includes(' ') ? 'phrase' : 'term',
-        note: cleanNote,
-        keywords: [word, ...extraKeywords],
-        example: exampleText,
-        exampleVi: `Trong kinh doanh hiện đại, hiểu rõ "${meaning}" là điều thiết yếu để giao tiếp và ra quyết định chính xác.`,
-        imagePrompt: `Illustrate the scene described in this example sentence: "${exampleText}"`
-      });
-    }
+    parsed.push({
+      id,
+      unit: currentUnit,
+      word,
+      meaning,
+      partOfSpeech: existing?.partOfSpeech || (word.includes(' ') ? 'noun phrase' : 'term'),
+      note,
+      keywords: extractKeywords(word, example, note),
+      example,
+      exampleVi,
+      imageUrl: embeddedImg || existing?.imageUrl || null
+    });
   }
 
-  return parsed;
+  return {
+    items: parsed,
+    extractedImages: rowImages.size
+  };
 }

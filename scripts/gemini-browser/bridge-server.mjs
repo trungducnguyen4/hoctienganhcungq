@@ -132,6 +132,22 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { busy, ...currentProgress });
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/debug-screenshot') {
+    try {
+      const page = await getBrowserPage();
+      const debugPath = path.join(ROOT_DIR, '.chrome-gemini-profile', 'debug-latest.png');
+      await page.screenshot({ path: debugPath, fullPage: false });
+      return sendJson(res, 200, {
+        ok: true,
+        url: page.url(),
+        title: await page.title(),
+        path: debugPath
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message });
+    }
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/missing') {
     const unit = url.searchParams.get('unit')?.toUpperCase() || null;
     const limit = Number(url.searchParams.get('limit') || 5);
