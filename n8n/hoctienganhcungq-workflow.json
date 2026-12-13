@@ -251,7 +251,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.cloudflare.com/client/v4/accounts/THAY_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6686de4107ae24b5df25827d98b5ffd5/ai/run/@cf/black-forest-labs/flux-1-schnell",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
