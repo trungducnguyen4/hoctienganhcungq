@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   FileText,
-  Mail,
+  Megaphone,
   Volume2,
   Copy,
   Check,
@@ -14,12 +14,13 @@ import {
   Trash2,
   Sparkles,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  FilePlus2
 } from 'lucide-react';
 import { WRITING_TOPICS, WRITING_CHECKLIST, STUDOCU_LINK } from '../data/writingData';
 import { speakText } from '../utils/speech';
 
-const DRAFT_STORAGE_PREFIX = 'hoctienganhcungq_writing_draft_';
+const DRAFT_STORAGE_PREFIX = 'hoctienganhcungq_writing_v2_';
 
 function highlightPlaceholders(text) {
   const parts = text.split(/(\[[^\]]+\])/g);
@@ -39,13 +40,13 @@ function highlightPlaceholders(text) {
 }
 
 export default function WritingView({ voiceSettings }) {
-  const [topicId, setTopicId] = useState('report');
+  const [topicId, setTopicId] = useState('performance');
   const [copiedText, setCopiedText] = useState('');
   const [showSample, setShowSample] = useState(false);
   const [checkedItems, setCheckedItems] = useState({});
   const [draft, setDraft] = useState(() => {
     try {
-      return localStorage.getItem(`${DRAFT_STORAGE_PREFIX}report`) || '';
+      return localStorage.getItem(`${DRAFT_STORAGE_PREFIX}performance`) || '';
     } catch {
       return '';
     }
@@ -80,6 +81,10 @@ export default function WritingView({ voiceSettings }) {
     setDraft((prev) => (prev.trim() ? `${prev.trim()}\n\n${tpl}` : tpl));
   };
 
+  const handleLoadFullTemplate = () => {
+    setDraft(topic.fullTemplate);
+  };
+
   const toggleCheck = (id) => {
     setCheckedItems((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -100,11 +105,11 @@ export default function WritingView({ voiceSettings }) {
               UEH COB2 Writing • Chiếm 2 điểm thi
             </span>
             <h1 className="mt-2.5 text-xl sm:text-2xl font-extrabold tracking-tight">
-              Ôn Tập Viết Tiếng Anh Chuyên Ngành
+              Khung Bài Mẫu "Đa Năng" (2 Task COB2)
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-teal-50/90 leading-relaxed max-w-2xl">
-              Nắm chắc khung sườn 2 dạng bài trọng tâm: <strong>Business Report</strong> &{' '}
-              <strong>Letter of Complaint</strong>, luyện viết trực tiếp và tự chấm checklist 2 điểm.
+              Học thuộc 1 khung 5 đoạn dùng chung cho cả <strong>Task 1: Performance Report</strong> &{' '}
+              <strong>Task 2: Marketing Campaign Report</strong> (kèm dịch tiếng Việt từng đoạn).
             </p>
           </div>
           <a
@@ -119,11 +124,21 @@ export default function WritingView({ voiceSettings }) {
         </div>
       </div>
 
-      {/* Topic Switcher (2 Big Mobile-Friendly Cards) */}
+      {/* Topic Switcher (Task 1 vs Task 2) */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         {[
-          { id: 'report', label: '1. Business Report', sub: 'Báo cáo kinh doanh', icon: FileText },
-          { id: 'complaint', label: '2. Letter of Complaint', sub: 'Thư khiếu nại', icon: Mail }
+          {
+            id: 'performance',
+            label: '1. Performance Report',
+            sub: 'Báo cáo hoạt động (Nhánh A)',
+            icon: FileText
+          },
+          {
+            id: 'marketing',
+            label: '2. Marketing Campaign',
+            sub: 'Chiến dịch Marketing (Nhánh B)',
+            icon: Megaphone
+          }
         ].map((t) => {
           const Icon = t.icon;
           const active = topicId === t.id;
@@ -132,14 +147,14 @@ export default function WritingView({ voiceSettings }) {
               key={t.id}
               type="button"
               onClick={() => setTopicId(t.id)}
-              className={`flex items-center gap-3 rounded-2xl border p-3.5 sm:p-4 text-left transition active:scale-[0.98] cursor-pointer ${
+              className={`flex items-center gap-2.5 sm:gap-3 rounded-2xl border p-3 sm:p-4 text-left transition active:scale-[0.98] cursor-pointer ${
                 active
                   ? 'border-[#005F69] bg-[#005F69] text-white shadow-md'
                   : 'border-slate-200 bg-white text-slate-800 hover:border-[#005F69]/40'
               }`}
             >
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl ${
                   active ? 'bg-white/15 text-[#F26F33]' : 'bg-[#E6F4F5] text-[#005F69]'
                 }`}
               >
@@ -156,18 +171,28 @@ export default function WritingView({ voiceSettings }) {
         })}
       </div>
 
-      {/* 1. Structure & Core Sentence Templates */}
+      {/* 1. Universal 5-Paragraph Template + Vietnamese Translation */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#FFF1EA] px-2.5 py-0.5 text-[11px] font-extrabold text-[#C24B16]">
-              {topic.badge}
-            </span>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#005F69]">
-              Khung sườn & Mẫu câu cốt lõi — {topic.title}
-            </h2>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#FFF1EA] px-2.5 py-0.5 text-[11px] font-extrabold text-[#C24B16]">
+                {topic.badge}
+              </span>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#005F69]">
+                Khung bài mẫu "Đa Năng" — {topic.title}
+              </h2>
+            </div>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600">{topic.description}</p>
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-slate-600">{topic.description}</p>
+          <button
+            type="button"
+            onClick={handleLoadFullTemplate}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F26F33] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#DC5A1F] active:scale-95 cursor-pointer"
+          >
+            <FilePlus2 className="h-4 w-4" />
+            Nạp trọn bộ khung vào ô viết
+          </button>
         </div>
 
         <div className="space-y-3">
@@ -185,15 +210,18 @@ export default function WritingView({ voiceSettings }) {
                 {sec.templates.map((tpl, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-200/90 bg-white p-3 space-y-2.5"
+                    className="rounded-xl border border-slate-200/90 bg-white p-3.5 space-y-2"
                   >
-                    <p className="text-[13px] sm:text-sm leading-relaxed text-slate-800 whitespace-pre-line">
-                      {highlightPlaceholders(tpl)}
+                    <p className="text-[13px] sm:text-sm font-medium leading-relaxed text-slate-900 whitespace-pre-line">
+                      {highlightPlaceholders(tpl.en)}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs italic leading-relaxed text-slate-500 border-t border-slate-100 pt-2">
+                      ({tpl.vi})
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <button
                         type="button"
-                        onClick={() => speakText(tpl.replace(/\[[^\]]+\]/g, 'something'), voiceSettings)}
+                        onClick={() => speakText(tpl.en.replace(/\[[^\]]+\]/g, 'something'), voiceSettings)}
                         className="inline-flex items-center gap-1 rounded-lg bg-[#E6F4F5] px-2.5 py-1.5 text-[11px] font-bold text-[#005F69] hover:bg-[#d1ecee] active:scale-95 cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
@@ -201,18 +229,18 @@ export default function WritingView({ voiceSettings }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleInsertTemplate(tpl)}
+                        onClick={() => handleInsertTemplate(tpl.en)}
                         className="inline-flex items-center gap-1 rounded-lg bg-[#FFF1EA] px-2.5 py-1.5 text-[11px] font-bold text-[#C24B16] hover:bg-[#fed7aa] active:scale-95 cursor-pointer"
                       >
                         <PlusCircle className="h-3.5 w-3.5" />
-                        Chèn vào bài nháp
+                        Chèn đoạn này
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleCopy(tpl)}
+                        onClick={() => handleCopy(tpl.en)}
                         className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
                       >
-                        {copiedText === tpl ? (
+                        {copiedText === tpl.en ? (
                           <>
                             <Check className="h-3.5 w-3.5 text-emerald-600" />
                             Đã copy
@@ -246,10 +274,10 @@ export default function WritingView({ voiceSettings }) {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
-                Đề thi thử & Bài mẫu hoàn chỉnh (2.0/2.0 điểm)
+                Đề thi thử & Bài mẫu áp dụng đúng khung ({topic.title})
               </h2>
               <p className="text-xs text-slate-500">
-                Bấm để xem đề bài mẫu và cách triển khai chuẩn UEH COB2
+                Bấm để xem cách điền số liệu & viết trọn vẹn theo đúng khung 5 đoạn
               </p>
             </div>
           </div>
@@ -270,7 +298,7 @@ export default function WritingView({ voiceSettings }) {
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-[#005F69]">
-                  Bài mẫu tham khảo
+                  Bài mẫu tham khảo (2.0/2.0)
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -314,41 +342,49 @@ export default function WritingView({ voiceSettings }) {
           <div>
             <h2 className="flex items-center gap-2 text-base sm:text-lg font-extrabold text-slate-900">
               <Sparkles className="h-5 w-5 text-[#F26F33]" />
-              Khung luyện viết & Tự chấm điểm ({topic.title})
+              Khung luyện viết & Tự chấm ({topic.title})
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Bấm "Chèn vào bài nháp" ở các mẫu câu phía trên hoặc tự gõ bài làm của bạn (tự lưu nháp).
+              Bấm <strong>"Nạp trọn bộ khung vào ô viết"</strong> rồi thay thế các chữ trong ngoặc <code>[...]</code> để luyện cực nhanh!
             </p>
           </div>
-          {draft && (
-            <button
-              type="button"
-              onClick={() => setDraft('')}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              Xóa nháp
-            </button>
-          )}
+          <div className="flex items-center gap-2">
+            {!draft && (
+              <button
+                type="button"
+                onClick={handleLoadFullTemplate}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#E6F4F5] px-2.5 py-1.5 text-xs font-bold text-[#005F69] hover:bg-[#d1ecee] cursor-pointer"
+              >
+                <FilePlus2 className="h-3.5 w-3.5" />
+                Nạp khung mẫu
+              </button>
+            )}
+            {draft && (
+              <button
+                type="button"
+                onClick={() => setDraft('')}
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Xóa nháp
+              </button>
+            )}
+          </div>
         </div>
 
         <textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          rows={9}
-          placeholder={
-            topicId === 'report'
-              ? 'Bắt đầu viết Business Report của bạn tại đây (khuyên 120–160 từ, chia 3–4 đoạn rõ ràng)...'
-              : 'Bắt đầu viết Letter of Complaint tại đây (Dear Sir or Madam, ... Yours faithfully,)...'
-          }
+          rows={10}
+          placeholder={`Bắt đầu viết ${topic.title} tại đây hoặc bấm "Nạp khung mẫu" để điền theo 5 đoạn chuẩn UEH COB2...`}
           className="w-full rounded-2xl border border-slate-300 bg-slate-50/50 p-3.5 sm:p-4 text-sm leading-relaxed text-slate-900 focus:border-[#005F69] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#005F69]/20"
         />
 
         {/* Stats + Live Auto-Check */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F9FA] border border-slate-200 px-3.5 py-2.5 text-xs font-bold">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={wordCount >= 110 && wordCount <= 200 ? 'text-emerald-700' : 'text-slate-700'}>
-              Số từ: {wordCount} <span className="font-normal text-slate-500">(mục tiêu 120–160)</span>
+            <span className={wordCount >= 110 && wordCount <= 220 ? 'text-emerald-700' : 'text-slate-700'}>
+              Số từ: {wordCount} <span className="font-normal text-slate-500">(mục tiêu 120–180)</span>
             </span>
             <span className="text-slate-600">Số đoạn: {paraCount}</span>
           </div>
@@ -384,7 +420,7 @@ export default function WritingView({ voiceSettings }) {
       {/* 4. Final Pre-Submit Checklist */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-3">
         <h2 className="text-base font-extrabold text-[#005F69]">
-          3. Checklist bắt buộc trước khi nộp bài thi
+          Checklist bắt buộc trước khi nộp bài thi
         </h2>
         <div className="space-y-2">
           {WRITING_CHECKLIST.map((item) => {

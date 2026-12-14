@@ -1,176 +1,261 @@
 export const WRITING_TOPICS = {
-  report: {
-    id: 'report',
-    badge: 'Dạng 1 • 2 điểm',
-    title: 'Business Report',
-    subtitle: 'Báo cáo hiệu suất / tình hình kinh doanh',
+  performance: {
+    id: 'performance',
+    badge: 'Task 1 • 2 điểm',
+    title: 'Performance Report',
+    subtitle: 'Báo cáo hoạt động & tài chính công ty',
     description:
-      'Thường yêu cầu tóm tắt số liệu tài chính (doanh thu, chi phí, lợi nhuận), chỉ ra vấn đề/thách thức chính và đề xuất giải pháp cụ thể.',
+      'Báo cáo tổng quan tình hình tài chính năm qua (Doanh thu, Chi phí, Lợi nhuận ròng, Nợ phải trả, Khoản vay, Thuế), nêu rõ vấn đề & nguyên nhân, đề xuất giải pháp và kết luận.',
+    fullTemplate: `[Tên công ty]’s Performance Report
+
+The aim of this report is to provide an overview of [Tên công ty]’s performance over the past year. It highlights the company’s current situation, main problems, and recommended solutions.
+
+Over the past year, the company generated [Revenue] in revenue while incurring [Costs] in expenses, resulting in a net profit of [Net profit]. In addition, its total debts included accounts payable of [Accounts payable] and loans payable of [Loans payable], while taxes amounted to [Taxes].
+
+However, the company faced a major issue: [Problems]. This was primarily due to [Reasons].
+
+To address these challenges, [Tên công ty] should focus on the following solutions:
+- [Giải pháp 1]
+- [Giải pháp 2]
+- [Giải pháp 3]
+
+Overall, adopting these recommendations will help [Tên công ty] overcome current difficulties and ensure sustainable growth in the future.`,
     sections: [
       {
-        name: '1. Introduction / Purpose',
-        vi: 'Nêu mục đích và kỳ báo cáo',
+        name: 'Tiêu đề (Title)',
+        vi: 'Tiêu đề báo cáo hoạt động công ty',
         templates: [
-          "This report provides an overview of [Company Name]'s performance in [Q3/202X].",
-          'The aim of this report is to evaluate financial results, highlight key challenges, and recommend improvements.'
+          {
+            en: '[Tên công ty]’s Performance Report',
+            vi: 'Báo cáo về hoạt động của [Tên công ty].'
+          }
         ]
       },
       {
-        name: '2. Financial Overview',
-        vi: 'Trình bày doanh thu, chi phí, lợi nhuận ròng, nợ/thuế',
+        name: 'Đoạn 1: Mở bài (Introduction) — Dùng chung cả 2 Task',
+        vi: 'Nêu mục đích tổng quan, tình hình, vấn đề và giải pháp',
         templates: [
-          'Total revenue reached [$X], while operating expenses totaled [$Y].',
-          'Net profit/income stood at [$Z], representing a [rise/fall] of [%] compared to the previous period.'
+          {
+            en: 'The aim of this report is to provide an overview of [Tên công ty]’s performance over the past year. It highlights the company’s current situation, main problems, and recommended solutions.',
+            vi: 'Mục đích của báo cáo này là cung cấp cái nhìn tổng quan về hoạt động trong năm qua của [Tên công ty]. Báo cáo làm nổi bật tình hình hiện tại, các vấn đề chính và những giải pháp đề xuất của công ty.'
+          }
         ]
       },
       {
-        name: '3. Challenges / Problems',
-        vi: 'Chỉ ra nguyên nhân sụt giảm hoặc khó khăn',
+        name: 'Đoạn 2: Số liệu tài chính (Nhánh A — Task 1)',
+        vi: 'Trình bày Revenue, Costs, Net profit, Accounts payable, Loans payable, Taxes',
         templates: [
-          'A major challenge was a [%] drop in [sales/demand/engagement], largely driven by [reason].',
-          'In addition, rising raw material costs and production bottlenecks put pressure on profit margins.'
+          {
+            en: 'Over the past year, the company generated [Revenue] in revenue while incurring [Costs] in expenses, resulting in a net profit of [Net profit]. In addition, its total debts included accounts payable of [Accounts payable] and loans payable of [Loans payable], while taxes amounted to [Taxes].',
+            vi: 'Trong năm qua, công ty đạt doanh thu [Revenue] trong khi chịu chi phí [Costs], dẫn đến lợi nhuận ròng là [Net profit]. Ngoài ra, tổng nợ bao gồm các khoản phải trả là [Accounts payable] và các khoản vay phải trả là [Loans payable], trong khi tiền thuế lên tới [Taxes].'
+          }
         ]
       },
       {
-        name: '4. Recommendations',
-        vi: 'Đề xuất hướng xử lý cụ thể (dùng should / recommend)',
+        name: 'Đoạn 3: Vấn đề & Nguyên nhân (Problems & Reasons) — Dùng chung',
+        vi: 'Chỉ rõ vấn đề lớn nhất và nguyên nhân chính',
         templates: [
-          'To address this issue, the company should focus on [cost optimization / targeted marketing / product improvement].',
-          'It is recommended that management implement lean manufacturing and strengthen inventory management.'
+          {
+            en: 'However, the company faced a major issue: [Problems]. This was primarily due to [Reasons].',
+            vi: 'Tuy nhiên, công ty đã đối mặt với một vấn đề lớn: [Vấn đề]. Điều này chủ yếu là do [Nguyên nhân].'
+          }
+        ]
+      },
+      {
+        name: 'Đoạn 4: Giải pháp (Solutions) — Dùng chung',
+        vi: 'Liệt kê rõ 2–3 giải pháp cụ thể',
+        templates: [
+          {
+            en: 'To address these challenges, [Tên công ty] should focus on the following solutions:\n- [Giải pháp 1]\n- [Giải pháp 2]\n- [Giải pháp 3]',
+            vi: 'Để giải quyết những thách thức này, [Tên công ty] nên tập trung vào các giải pháp sau: [Giải pháp 1], [Giải pháp 2], [Giải pháp 3].'
+          }
+        ]
+      },
+      {
+        name: 'Đoạn 5: Kết bài (Conclusion) — Câu kết chung cả 2 Task',
+        vi: 'Khẳng định tác động tích cực và tăng trưởng bền vững',
+        templates: [
+          {
+            en: 'Overall, adopting these recommendations will help [Tên công ty] overcome current difficulties and ensure sustainable growth in the future.',
+            vi: 'Nhìn chung, việc áp dụng những đề xuất này sẽ giúp [Tên công ty] vượt qua khó khăn hiện tại và đảm bảo sự tăng trưởng bền vững trong tương lai.'
+          }
         ]
       }
     ],
     samplePrompt:
-      'Write a short business report (120–160 words) for BrightBean Coffee in Q3/2026: Total revenue $1.2 million, operating expenses $950,000, net profit $250,000 (down 8% YoY). Main challenge: 12% drop in store foot traffic due to fierce competition and higher coffee bean prices. Recommend 2 clear actions.',
-    sampleAnswer: `BUSINESS PERFORMANCE REPORT — BRIGHTBEAN COFFEE (Q3/2026)
+      'Write a Performance Report for VietTech Corp: Revenue $2.5 million, Costs $1.9 million, Net profit $600,000, Accounts payable $180,000, Loans payable $420,000, Taxes $120,000. Problem: declining production efficiency and rising operating expenses. Reason: outdated machinery and weak inventory management. Solutions: upgrade equipment, implement lean manufacturing, optimize supply chain.',
+    sampleAnswer: `VietTech Corp’s Performance Report
 
-1. Introduction
-This report provides an overview of BrightBean Coffee's performance in Q3/2026. The aim of this report is to evaluate financial results, highlight key challenges, and recommend improvements.
+The aim of this report is to provide an overview of VietTech Corp’s performance over the past year. It highlights the company’s current situation, main problems, and recommended solutions.
 
-2. Financial Overview
-During Q3/2026, total revenue reached $1.2 million, while operating expenses totaled $950,000. As a result, net profit stood at $250,000, representing a fall of 8% compared to the previous period.
+Over the past year, the company generated $2.5 million in revenue while incurring $1.9 million in expenses, resulting in a net profit of $600,000. In addition, its total debts included accounts payable of $180,000 and loans payable of $420,000, while taxes amounted to $120,000.
 
-3. Key Challenges
-A major challenge was a 12% drop in in-store sales, largely driven by fierce local competition. Furthermore, inflation increased raw material costs for coffee beans, which further squeezed profit margins.
+However, the company faced a major issue: declining production efficiency and rising operating expenses. This was primarily due to outdated machinery and weak inventory management.
 
-4. Recommendations
-To address this issue, the company should focus on targeted online promotions and loyalty bundles to capture repeat customers. In addition, management should optimize inventory management and negotiate long-term supplier contracts to reduce operating costs.`,
-    keyPhrases: ['reached', 'totaled', 'stood at', 'representing a fall of', 'largely driven by', 'should focus on'],
+To address these challenges, VietTech Corp should focus on the following solutions:
+- Upgrading aging factory equipment to reduce machine downtime.
+- Implementing lean manufacturing to cut waste and boost line efficiency.
+- Optimizing supply chain and inventory management to lower storage costs.
+
+Overall, adopting these recommendations will help VietTech Corp overcome current difficulties and ensure sustainable growth in the future.`,
     autoCheckRules: [
       {
-        id: 'intro',
-        label: 'Có câu mở đầu nêu mục đích báo cáo (overview / aim / report)',
-        test: (txt) => /\b(report|overview|aim|purpose|performance)\b/i.test(txt)
+        id: 'title_intro',
+        label: 'Có Tiêu đề + Mở bài nêu mục đích (The aim of this report is to provide an overview...)',
+        test: (txt) => /\b(aim of this report|provide an overview|performance)\b/i.test(txt)
       },
       {
-        id: 'numbers',
-        label: 'Có số liệu tài chính & đơn vị ($, %, million, thousand)',
-        test: (txt) => /(\$|%|million|thousand|\d+)/i.test(txt)
+        id: 'financial',
+        label: 'Có đầy đủ số liệu tài chính (revenue, expenses/costs, net profit, debts/taxes)',
+        test: (txt) =>
+          /\b(revenue|net profit)\b/i.test(txt) && /(\$|million|thousand|\d+)/i.test(txt)
       },
       {
-        id: 'past',
-        label: 'Dùng thì quá khứ đơn cho số liệu (reached, fell, stood, totaled, generated...)',
-        test: (txt) => /\b(reached|totaled|stood|fell|rose|generated|occurred|dropped|increased|decreased|was|were)\b/i.test(txt)
+        id: 'problems',
+        label: 'Có Đoạn 3 nêu Vấn đề & Nguyên nhân (faced a major issue / primarily due to)',
+        test: (txt) => /\b(issue|problem|challenge)\b/i.test(txt) && /\b(due to|because|driven by|reason)\b/i.test(txt)
       },
       {
-        id: 'recommend',
-        label: 'Có đề xuất giải pháp (should, recommend, focus on, address)',
-        test: (txt) => /\b(should|recommend|recommended|focus on|address|improve|optimize)\b/i.test(txt)
+        id: 'solutions',
+        label: 'Có Đoạn 4 đề xuất Giải pháp (To address these challenges / should focus on)',
+        test: (txt) => /\b(should focus on|solutions|recommend|address these challenges)\b/i.test(txt)
       },
       {
-        id: 'length',
-        label: 'Độ dài hợp lý (tối thiểu 90 từ, chia từ 3 đoạn trở lên)',
-        test: (txt) => {
-          const words = txt.trim().split(/\s+/).filter(Boolean).length;
-          const paras = txt.trim().split(/\n\s*\n/).filter(Boolean).length;
-          return words >= 90 && paras >= 3;
-        }
+        id: 'conclusion',
+        label: 'Có Đoạn 5 Kết bài bền vững (Overall, adopting these recommendations / sustainable growth)',
+        test: (txt) => /\b(overall|sustainable growth|overcome current difficulties)\b/i.test(txt)
       }
     ]
   },
 
-  complaint: {
-    id: 'complaint',
-    badge: 'Dạng 2 • 2 điểm',
-    title: 'Letter of Complaint',
-    subtitle: 'Thư khiếu nại / Thư thương mại trang trọng',
+  marketing: {
+    id: 'marketing',
+    badge: 'Task 2 • 2 điểm',
+    title: 'Marketing Campaign Report',
+    subtitle: 'Báo cáo chiến dịch Marketing & giải pháp',
     description:
-      'Giữ giọng văn lịch sự, khách quan, tránh cảm xúc gay gắt nhưng trình bày rõ lỗi phát sinh và nêu cụ thể yêu cầu giải quyết + hạn phản hồi.',
+      'Báo cáo chi phí chiến dịch marketing, chỉ ra vấn đề & nguyên nhân chiến dịch chưa đạt kỳ vọng, đề xuất giải pháp, nêu kết quả kỳ vọng (Expected Outcomes) và kết luận.',
+    fullTemplate: `[Tên công ty]’s Marketing Campaign Report
+
+The aim of this report is to provide an overview of [Tên công ty]’s marketing campaign and its problems. It highlights the company’s current situation, main problems, and recommended solutions.
+
+The company spent [Costs] to execute this marketing campaign.
+
+However, the company faced a major issue: [Problems]. This was primarily due to [Reasons].
+
+To address these challenges, [Tên công ty] should focus on the following solutions:
+- [Giải pháp 1]
+- [Giải pháp 2]
+- [Giải pháp 3]
+
+By implementing these strategies, the company aims to achieve [Expected outcomes]. Overall, adopting these recommendations will help [Tên công ty] overcome current difficulties and ensure sustainable growth in the future.`,
     sections: [
       {
-        name: '1. Salutation',
-        vi: 'Lời chào trang trọng (không biết tên dùng Sir or Madam)',
-        templates: ['Dear [Name / Sir or Madam],']
-      },
-      {
-        name: '2. Purpose',
-        vi: 'Nêu rõ lý do viết thư & mã đơn hàng / ngày mua',
+        name: 'Tiêu đề (Title)',
+        vi: 'Tiêu đề báo cáo chiến dịch Marketing',
         templates: [
-          'I am writing to express my dissatisfaction with [product/service/order #] purchased on [date].'
+          {
+            en: '[Tên công ty]’s Marketing Campaign Report',
+            vi: 'Báo cáo về chiến dịch marketing của [Tên công ty].'
+          }
         ]
       },
       {
-        name: '3. Problem Details',
-        vi: 'Mô tả sự cố rõ ràng, khách quan',
+        name: 'Đoạn 1: Mở bài (Introduction) — Dùng chung cả 2 Task',
+        vi: 'Nêu mục đích tổng quan về chiến dịch marketing và các vấn đề',
         templates: [
-          'Unfortunately, [describe the issue clearly, e.g., the items arrived damaged / the service did not meet the agreed terms].',
-          'Despite contacting your support team on [date], the problem has not yet been resolved.'
+          {
+            en: 'The aim of this report is to provide an overview of [Tên công ty]’s marketing campaign and its problems. It highlights the company’s current situation, main problems, and recommended solutions.',
+            vi: 'Mục đích của báo cáo này là cung cấp cái nhìn tổng quan về chiến dịch marketing và các vấn đề của [Tên công ty]. Báo cáo làm nổi bật tình hình hiện tại, các vấn đề chính và những giải pháp đề xuất của công ty.'
+          }
         ]
       },
       {
-        name: '4. Action Requested',
-        vi: 'Yêu cầu hướng xử lý cụ thể kèm thời hạn',
+        name: 'Đoạn 2: Chi phí chiến dịch (Nhánh B — Task 2)',
+        vi: 'Nêu ngắn gọn chi phí đã chi cho chiến dịch marketing',
         templates: [
-          'To resolve this matter, I would appreciate a [full refund / replacement / prompt response] by [date].'
+          {
+            en: 'The company spent [Costs] to execute this marketing campaign.',
+            vi: 'Công ty đã chi [Costs] để thực hiện chiến dịch marketing này.'
+          }
         ]
       },
       {
-        name: '5. Sign-off',
-        vi: 'Kết thư lịch sự (Sir/Madam → Yours faithfully; có tên → Yours sincerely)',
-        templates: ['I look forward to your prompt reply.\nYours faithfully,\n[Your Name]']
+        name: 'Đoạn 3: Vấn đề & Nguyên nhân (Problems & Reasons) — Dùng chung',
+        vi: 'Chỉ rõ vấn đề của chiến dịch và nguyên nhân chính',
+        templates: [
+          {
+            en: 'However, the company faced a major issue: [Problems]. This was primarily due to [Reasons].',
+            vi: 'Tuy nhiên, công ty đã đối mặt với một vấn đề lớn: [Vấn đề]. Điều này chủ yếu là do [Nguyên nhân].'
+          }
+        ]
+      },
+      {
+        name: 'Đoạn 4: Giải pháp (Solutions) — Dùng chung',
+        vi: 'Liệt kê rõ 2–3 giải pháp cụ thể',
+        templates: [
+          {
+            en: 'To address these challenges, [Tên công ty] should focus on the following solutions:\n- [Giải pháp 1]\n- [Giải pháp 2]\n- [Giải pháp 3]',
+            vi: 'Để giải quyết những thách thức này, [Tên công ty] nên tập trung vào các giải pháp sau: [Giải pháp 1], [Giải pháp 2], [Giải pháp 3].'
+          }
+        ]
+      },
+      {
+        name: 'Đoạn 5: Kết quả kỳ vọng & Kết bài (Expected Outcomes & Conclusion)',
+        vi: 'Nêu mục tiêu kỳ vọng (Expected outcomes) + câu kết chung',
+        templates: [
+          {
+            en: 'By implementing these strategies, the company aims to achieve [Expected outcomes].',
+            vi: 'Bằng cách thực hiện các chiến lược này, công ty hướng tới mục tiêu đạt được [Kết quả kỳ vọng].'
+          },
+          {
+            en: 'Overall, adopting these recommendations will help [Tên công ty] overcome current difficulties and ensure sustainable growth in the future.',
+            vi: 'Nhìn chung, việc áp dụng những đề xuất này sẽ giúp [Tên công ty] vượt qua khó khăn hiện tại và đảm bảo sự tăng trưởng bền vững trong tương lai.'
+          }
+        ]
       }
     ],
     samplePrompt:
-      'Write a formal letter of complaint (120–160 words) to TechSupply Co. regarding Order #TS-2048 (10 office printers purchased on October 5). 3 printers arrived damaged and delivery was 5 days late. Request a replacement or full refund for the damaged units by October 20.',
-    sampleAnswer: `Dear Sir or Madam,
+      'Write a Marketing Campaign Report for FreshSip Beverage: Campaign cost $85,000. Problem: low brand exposure and a 15% drop in target customer engagement. Reason: poor social media targeting and unclear product messaging. Solutions: launch viral TikTok short videos, run cross-promotion with local cafes, redesign eco-friendly packaging. Expected outcomes: 30% increase in brand awareness and 20% higher quarterly sales.',
+    sampleAnswer: `FreshSip Beverage’s Marketing Campaign Report
 
-I am writing to express my dissatisfaction with Order #TS-2048 for ten office printers, which our company purchased on October 5.
+The aim of this report is to provide an overview of FreshSip Beverage’s marketing campaign and its problems. It highlights the company’s current situation, main problems, and recommended solutions.
 
-Unfortunately, the shipment did not meet the agreed terms. Not only did the order arrive five days past the scheduled lead time, but three of the printers also arrived with cracked casings and failed to power on during quality inspection. This delay has caused unexpected downtime for our administrative team.
+The company spent $85,000 to execute this marketing campaign.
 
-To resolve this matter, I would appreciate a free replacement of the three damaged printers or a full refund for those units by October 20. I have attached photos of the damaged items and a copy of the invoice for your reference.
+However, the company faced a major issue: low brand exposure and a 15% drop in target customer engagement. This was primarily due to poor social media targeting and unclear product messaging.
 
-I look forward to your prompt reply.
+To address these challenges, FreshSip Beverage should focus on the following solutions:
+- Launching short-form TikTok videos to capture young consumers’ attention.
+- Running cross-promotion bundles with popular local coffee shops.
+- Redesigning eco-friendly packaging to highlight health consciousness.
 
-Yours faithfully,
-Nguyen Minh Anh
-Operations Manager`,
-    keyPhrases: ['express my dissatisfaction', 'Unfortunately', 'did not meet the agreed terms', 'To resolve this matter', 'I look forward to your prompt reply', 'Yours faithfully'],
+By implementing these strategies, the company aims to achieve a 30% increase in brand awareness and 20% higher quarterly sales. Overall, adopting these recommendations will help FreshSip Beverage overcome current difficulties and ensure sustainable growth in the future.`,
     autoCheckRules: [
       {
-        id: 'salutation',
-        label: 'Có lời chào trang trọng (Dear Sir or Madam / Dear Mr./Ms.)',
-        test: (txt) => /\bdear\b/i.test(txt)
+        id: 'title_intro',
+        label: 'Có Tiêu đề + Mở bài (The aim of this report is to provide an overview... marketing campaign)',
+        test: (txt) => /\b(aim of this report|provide an overview|marketing campaign)\b/i.test(txt)
       },
       {
-        id: 'purpose',
-        label: 'Nêu rõ mục đích khiếu nại (writing to / dissatisfaction / complaint / order)',
-        test: (txt) => /\b(dissatisfaction|complaint|complain|writing to|order|purchased)\b/i.test(txt)
+        id: 'cost',
+        label: 'Có Đoạn 2 nêu Chi phí chiến dịch (spent [Costs] to execute)',
+        test: (txt) => /\b(spent|cost|budget|execute)\b/i.test(txt) && /(\$|million|thousand|\d+)/i.test(txt)
       },
       {
-        id: 'details',
-        label: 'Trình bày chi tiết sự cố + thì quá khứ đơn (unfortunately, arrived, damaged, failed...)',
-        test: (txt) => /\b(unfortunately|damaged|delayed|late|failed|did not|arrived|issue|problem)\b/i.test(txt)
+        id: 'problems',
+        label: 'Có Đoạn 3 nêu Vấn đề & Nguyên nhân (faced a major issue / primarily due to)',
+        test: (txt) => /\b(issue|problem|challenge)\b/i.test(txt) && /\b(due to|because|driven by|reason)\b/i.test(txt)
       },
       {
-        id: 'action',
-        label: 'Nêu rõ yêu cầu giải quyết (resolve, refund, replacement, appreciate)',
-        test: (txt) => /\b(resolve|refund|replacement|replace|appreciate|compensation|response)\b/i.test(txt)
+        id: 'solutions',
+        label: 'Có Đoạn 4 đề xuất Giải pháp (To address these challenges / should focus on)',
+        test: (txt) => /\b(should focus on|solutions|recommend|address these challenges)\b/i.test(txt)
       },
       {
-        id: 'signoff',
-        label: 'Có kết thư trang trọng (look forward / Yours faithfully / Yours sincerely)',
-        test: (txt) => /(look forward|yours faithfully|yours sincerely)/i.test(txt)
+        id: 'outcomes',
+        label: 'Có Đoạn 5 Kết quả kỳ vọng & Kết bài (aims to achieve / Overall / sustainable growth)',
+        test: (txt) => /\b(aims to achieve|implementing these strategies|overall|sustainable growth)\b/i.test(txt)
       }
     ]
   }
@@ -180,22 +265,22 @@ export const WRITING_CHECKLIST = [
   {
     id: 'units',
     title: 'Số liệu & đơn vị chính xác',
-    desc: 'Kiểm tra kỹ đơn vị tiền tệ ($, million, thousand), phần trăm (%) và mốc thời gian (Q3/2026, ngày mua).'
+    desc: 'Kiểm tra kỹ đơn vị tiền tệ ($, million, thousand), phần trăm (%) và các mục tài chính (Revenue, Costs, Net profit, Accounts payable, Loans payable, Taxes).'
   },
   {
     id: 'tenses',
     title: 'Thì động từ chuẩn ngữ pháp',
-    desc: 'Quá khứ đơn cho số liệu/sự kiện đã xảy ra (generated, reached, fell, occurred, arrived) — Hiện tại đơn / modal verbs (should, recommend) cho đề xuất.'
+    desc: 'Quá khứ đơn cho số liệu/vấn đề đã xảy ra (generated, incurred, amounted, spent, faced, was) — Hiện tại đơn / should cho giải pháp & kết quả kỳ vọng (should focus on, aims to achieve).'
   },
   {
     id: 'structure',
-    title: 'Độ dài & bố cục rõ ràng',
-    desc: 'Chia đoạn rành mạch (Mở bài → Thân bài → Đề xuất/Yêu cầu → Kết), bám sát đủ ý đề bài (khoảng 120–160 từ).'
+    title: 'Đủ 5 đoạn theo khung "Đa Năng"',
+    desc: 'Tiêu đề → Mở bài → Số liệu (Nhánh A cho Performance / Nhánh B cho Marketing) → Vấn đề & Nguyên nhân → Giải pháp → Kết quả kỳ vọng & Kết bài.'
   },
   {
     id: 'tone',
-    title: 'Giọng văn trang trọng (Formal Tone)',
-    desc: 'Tránh viết tắt (don’t → do not), tránh cảm xúc gay gắt khi khiếu nại; dùng Yours faithfully với Dear Sir or Madam.'
+    title: 'Giọng văn báo cáo trang trọng',
+    desc: 'Không viết tắt (don’t → do not), dùng từ nối học thuật chuẩn (In addition, However, To address these challenges, Overall).'
   }
 ];
 
