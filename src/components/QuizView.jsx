@@ -258,28 +258,6 @@ export default function QuizView({
           </div>
         </div>
 
-        {/* Sweet Mascot & Love Note Card */}
-        <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-[#F26F33]/30 bg-gradient-to-r from-[#FFF1EA] via-white to-[#E6F4F5]/70 p-3.5 sm:p-4 shadow-sm">
-          <div className="relative shrink-0">
-            <img
-              src="/images/mascot.webp"
-              alt="Mascot cổ vũ"
-              className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-cover ring-2 ring-[#F26F33] shadow-sm"
-            />
-            <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#F26F33] text-white shadow">
-              <Heart className="h-3.5 w-3.5 fill-current" />
-            </span>
-          </div>
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-1 rounded-full bg-[#F26F33]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#C24B16]">
-              Lời nhắn gửi em
-            </div>
-            <p className="mt-1 text-sm sm:text-base font-bold text-[#004952] leading-snug">
-              "Emm iuuu học giỏi, anh sẽ cố tìm cách cho em học tiếng Anh tốt hơnn"
-            </p>
-          </div>
-        </div>
-
         <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
           {/* Unit & Count */}
           <div className="space-y-4 sm:space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
@@ -411,24 +389,14 @@ export default function QuizView({
     return (
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="rounded-3xl border border-[#005F69]/15 bg-white p-6 sm:p-8 text-center shadow-sm">
-          <div className="mx-auto relative inline-block">
-            <img
-              src="/images/mascot.webp"
-              alt="Mascot chúc mừng"
-              className="h-24 w-24 rounded-3xl object-cover ring-4 ring-[#F26F33]/40 shadow-md"
-            />
-            <div className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#005F69] text-amber-300 shadow">
-              <Trophy className="h-5 w-5" />
-            </div>
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF1EA] text-[#F26F33]">
+            <Trophy className="h-9 w-9" />
           </div>
           <h2 className="mt-4 text-xl sm:text-2xl font-extrabold text-[#005F69]">
             Hoàn thành bài kiểm tra!
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Bạn trả lời đúng <strong className="text-emerald-600">{correctCount}/{total}</strong> câu ({pct}%)
-          </p>
-          <p className="mx-auto mt-2 max-w-md rounded-xl bg-[#FFF1EA] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#C24B16]">
-            Emm iuuu học giỏi, anh sẽ cố tìm cách cho em học tiếng Anh tốt hơnn 🧡
           </p>
 
           <div className="mx-auto mt-4 h-3 max-w-md overflow-hidden rounded-full bg-slate-100">
